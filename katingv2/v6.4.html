@@ -59,7 +59,6 @@ main#main{padding-bottom:110px} @media(min-width:768px){main#main{padding-bottom
 .pin-modal-content { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px); border: 1px solid var(--c2); border-radius: 1.75rem; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.25); }
 .pin-input { font-size: 2.2rem; letter-spacing: 0.4em; text-align: center; border: 2px solid var(--c2); border-radius: 1rem; padding: 1rem; width: 100%; background: #fdfaf6; transition: 0.3s; font-family: monospace; font-weight: bold; color: var(--c6); }
 .pin-input:focus { border-color: var(--c5); outline: none; box-shadow: 0 0 0 4px rgba(119, 74, 46, 0.15); }
-/* Custom input jadwal */
 .jd-input { font-size: 0.8rem !important; border: 1px solid transparent; border-radius: 6px; padding: 4px !important; color: var(--c7); transition: 0.2s; background: transparent; }
 .jd-input:focus { border-color: var(--bs-primary); outline: none; background: #fff !important; box-shadow: 0 0 0 2px rgba(119,74,46,0.2); }
 .jd-input:hover { border-color: var(--c3); }
@@ -230,7 +229,6 @@ main#main{padding-bottom:110px} @media(min-width:768px){main#main{padding-bottom
           <div class="col-md-4"><div class="p-3 h-100 text-white" style="background:var(--c7);border-radius:1.25rem"><div class="d-flex justify-content-between align-items-start"><div class="small fw-bold" style="color:var(--c3)">LABA / RUGI AKTIF</div><button onclick="tutupBukuUI()" class="btn btn-sm btn-outline-light py-0" title="Tutup Buku Akhir Bulan"><i class="fa-solid fa-lock"></i> Tutup</button></div><div class="fs-3 fw-bold" id="dashLaba">Rp 0</div><div class="border-top mt-2 pt-2" style="border-color:var(--c5)!important"><div style="font-size:.65rem;color:var(--c3)" class="fw-bold text-uppercase">Modal Disetor (Modal - Prive)</div><div class="fw-bold" id="dashModal">Rp 0</div></div></div></div>
         </div>
         
-        <!-- SALDO KAS FISIK/DIGITAL -->
         <div class="cardx p-3 mb-3">
            <h3 class="h6 fw-bold mb-3"><i class="fa-solid fa-wallet text-primary me-2"></i>Posisi Saldo Kas Saat Ini</h3>
            <div class="row row-cols-2 row-cols-md-4 g-2" id="saldoKasDashboard"></div>
@@ -305,8 +303,6 @@ main#main{padding-bottom:110px} @media(min-width:768px){main#main{padding-bottom
 <button id="cartBar" class="d-lg-none" onclick="toggleCart(true)"><span><i class="fa-solid fa-bag-shopping me-2"></i><span id="cartBarCount">0 Item</span></span><span>Lihat Pesanan &middot; <span id="cartBarTotal">Rp 0</span></span></button>
 
 <!-- ================== MODALS ================== -->
-
-<!-- 🔐 MODAL PIN ELEGAN UNTUK AKSES MENU -->
 <div class="modal fade" id="modalPinAuth" tabindex="-1" data-bs-backdrop="static" style="z-index:99999">
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <div class="modal-content pin-modal-content">
@@ -331,18 +327,14 @@ main#main{padding-bottom:110px} @media(min-width:768px){main#main{padding-bottom
   </div>
 </div>
 
-<!-- HAK AKSES MENU DINAMIS -->
 <div class="modal fade" id="modalHakAkses" tabindex="-1"><div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold"><i class="fa-solid fa-shield-halved text-primary me-2"></i>Hak Akses Menu</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><p class="small text-muted mb-3">Centang menu yang ingin dikunci dengan PIN Manager.</p><div class="d-grid gap-2 mb-4" id="listAksesMenu"><label class="form-check"><input type="checkbox" class="form-check-input chk-akses" value="pos"> Kasir POS</label><label class="form-check"><input type="checkbox" class="form-check-input chk-akses" value="booking"> Antrean / Booking</label><label class="form-check"><input type="checkbox" class="form-check-input chk-akses" value="crm"> CRM Member</label><label class="form-check"><input type="checkbox" class="form-check-input chk-akses" value="karyawan"> Tim & Karyawan</label><label class="form-check"><input type="checkbox" class="form-check-input chk-akses" value="akunting"> Akunting</label><label class="form-check"><input type="checkbox" class="form-check-input chk-akses" value="master"> Data Master</label></div><button class="btn btn-primary w-100" onclick="simpanHakAkses()">Simpan Hak Akses</button></div></div></div></div>
 
-<!-- LAPORAN HARIAN PDF -->
 <div class="modal fade" id="modalLapHarian" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold"><i class="fa-solid fa-chart-line text-primary me-2"></i>Laporan Harian</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="d-flex gap-2 mb-3"><div class="flex-grow-1"><label class="form-label">Pilih Tanggal</label><input type="date" id="lhTgl" class="form-control" onchange="kalkulasiLapHarian()"></div><div class="d-flex align-items-end"><button class="btn btn-outline-danger" onclick="cetakLapHarianPDF()"><i class="fa-solid fa-file-pdf"></i> Cetak PDF</button></div></div>
   <div class="row row-cols-2 row-cols-md-4 g-2 mb-3" id="saldoKasContainer"></div>
   <div class="row g-2 mb-3"><div class="col-6"><div class="tint p-2 rounded text-center"><div class="small fw-bold text-muted">Pendapatan</div><div class="fw-bold text-success" id="lhPendapatan">Rp 0</div></div></div><div class="col-6"><div class="tint p-2 rounded text-center"><div class="small fw-bold text-muted">Pengeluaran</div><div class="fw-bold text-danger" id="lhBeban">Rp 0</div></div></div></div><div class="p-3 bg-primary bg-opacity-10 rounded text-center mb-3 border border-primary border-opacity-25"><div class="small fw-bold text-primary mb-1">KEUNTUNGAN HARIAN (LABA KOTOR)</div><div class="fs-3 fw-black text-primary" id="lhLaba">Rp 0</div></div><h6 class="fw-bold mb-2 mt-4 border-bottom pb-2">Rincian Transaksi & Jurnal</h6><div class="table-responsive"><table class="table table-sm table-hover small"><thead><tr><th>Keterangan</th><th>Tipe</th><th class="text-end">Nominal</th></tr></thead><tbody id="tabelLapHarian"></tbody></table></div></div></div></div></div>
 
-<!-- SLIP GAJI & PDF -->
 <div class="modal fade" id="modalSlipGaji" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold"><i class="fa-solid fa-file-invoice-dollar text-primary me-2"></i>Rincian Penggajian</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="d-flex justify-content-between align-items-center mb-3"><h6 class="fw-bold mb-0" id="sgNama">Nama</h6><input type="month" id="sgBulan" class="form-control form-control-sm w-auto" onchange="kalkulasiSlipGaji()"><input type="hidden" id="sgId"></div><div id="sgSavedStatus" class="alert alert-success py-2 small fw-bold d-none text-center"><i class="fa-solid fa-check-circle me-1"></i> Slip ini sudah terkunci permanen untuk bulan ini.</div><div class="tint p-2 rounded mb-3"><div class="d-flex justify-content-between mb-1"><span class="small">Total Penjualan Dihandle:</span><span class="fw-bold" id="sgOmset">Rp 0</span></div><div class="small text-muted fst-italic">*Diambil dari data POS kasir yang Lunas bulan ini</div></div><div class="d-flex justify-content-between mb-1"><span class="text-muted">Gaji Pokok:</span><span class="fw-bold" id="sgGaji">Rp 0</span></div><div class="d-flex justify-content-between mb-1"><span class="text-muted">Komisi Layanan:</span><span class="fw-bold text-success" id="sgKomisi">Rp 0</span></div><div class="d-flex justify-content-between mb-1"><span class="text-muted">Bonus Lain-lain:</span><span class="fw-bold text-primary" id="sgBonus">Rp 0</span></div><div class="d-flex justify-content-between mb-3 border-bottom pb-2"><span class="text-muted">Tambahan Lembur:</span><span class="fw-bold text-warning" id="sgLembur">Rp 0</span></div><div class="d-flex justify-content-between align-items-center p-3 bg-dark text-white rounded"><span class="fw-bold">TOTAL DITERIMA:</span><span class="fs-5 fw-bold" id="sgTotal">Rp 0</span></div><div class="d-flex gap-2 mt-4"><button class="btn btn-outline-danger flex-grow-1" onclick="cetakSlipGajiPDF()"><i class="fa-solid fa-file-pdf"></i> Cetak PDF</button><div id="sgLockInfo" class="alert alert-info py-2 small fw-bold text-center flex-grow-1 mb-0"><i class="fa-solid fa-lock"></i> Otomatis terkunci saat Tutup Buku</div></div></div></div></div></div>
 
-<!-- TUTUP BUKU UPDATE -->
 <div class="modal fade" id="modalTutupBuku" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold">Tutup Buku &amp; Penyesuaian</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">
   <div class="row mb-3 border-bottom pb-3">
     <div class="col-md-6 border-end">
@@ -372,10 +364,8 @@ main#main{padding-bottom:110px} @media(min-width:768px){main#main{padding-bottom
   <button onclick="prosesTutupBuku()" class="btn btn-primary w-100 py-3 text-uppercase">Proses & Kunci Pembukuan</button>
 </div></div></div></div>
 
-<!-- ANALISIS PRODUK MODAL -->
 <div class="modal fade" id="modalAnalisisProduk" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold"><i class="fa-solid fa-chart-pie text-danger me-2"></i>Analisis Penjualan Produk</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="d-flex gap-2 mb-3"><div class="flex-grow-1"><label class="form-label">Pilih Periode Tutup Buku</label><select id="anBatch" class="form-select" onchange="renderAnalisis()"></select></div><div class="d-flex align-items-end"><button class="btn btn-outline-danger" onclick="cetakAnalisisPDF()"><i class="fa-solid fa-file-pdf"></i> Cetak Analisis</button></div></div><div class="row g-2 mb-3"><div class="col-6"><div class="tint p-2 rounded text-center"><div class="small fw-bold text-muted">Total Qty Terjual</div><div class="fw-bold fs-5 text-primary" id="anTotalQty">0</div></div></div><div class="col-6"><div class="tint p-2 rounded text-center"><div class="small fw-bold text-muted">Estimasi Omset</div><div class="fw-bold fs-5 text-success" id="anTotalOmset">Rp 0</div></div></div></div><div class="table-responsive"><table class="table table-hover table-sm"><thead><tr><th>Peringkat</th><th>Nama Produk / Layanan</th><th class="text-center">Qty Laku</th><th class="text-end">Estimasi Omset</th></tr></thead><tbody id="tabelAnalisis"></tbody></table></div></div></div></div></div>
 
-<!-- JADWAL KARYAWAN MODAL -->
 <div class="modal fade" id="modalJadwal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold"><i class="fa-regular fa-calendar-days text-success me-2"></i>Jadwal & Shift Kerja</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"><div><label class="form-label">Pilih Bulan Jadwal</label><input type="month" id="jdBulan" class="form-control fw-bold" onchange="renderJadwalGrid()"></div>
   <div class="d-flex gap-2 flex-wrap justify-content-end">
     <button class="btn btn-sm btn-outline-secondary" onclick="manageSettings('Shift Kerja', 'shift_kerja')"><i class="fa-solid fa-gear"></i> Setup Shift</button>
@@ -426,9 +416,6 @@ main#main{padding-bottom:110px} @media(min-width:768px){main#main{padding-bottom
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <script>
-// =============================================================
-// KONFIGURASI API DAN PWA (GANTI URL INI)
-// =============================================================
 const GAS_URL = "https://script.google.com/macros/s/AKfycbxUtM8FAVMsk8OZLRUL5Ai-ltBhyUudu9b-xIn0nNBsPwxPjcrBN822CQwc60CWAscaLg/exec";
 
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
@@ -463,9 +450,6 @@ function applyTokoProfile(t) {
   }
 }
 
-// =============================================================
-// STATE & UTILS
-// =============================================================
 var TOKO = { nama: 'ERP POS V5', alamat: 'Terima Kasih Atas Kunjungan Anda', telp: '', logo: '' };
 var Q = "'", db = { produk: [], booking: [], member: [], karyawan: [], penggajian: [], akuntansi: [], transaksi: [], analisis: [], jadwal: [], kategori: [], level: [], shift_kerja: [], diskon_global: {aktif:false, diskon:0, hari:[]}, pin_manager: '123456', locked_menus: ['karyawan', 'akunting', 'master'], metode_bayar: ['Tunai', 'QRIS', 'Transfer'] }, cart = [], bookingCart = [], syncing = false, syncQueue = [], curTab = 'pos', SC = null, toastT = null;
 var isManagerUnlocked = false, pendingTabNav = '';
@@ -473,14 +457,14 @@ var saasExpiryDate = null, saasInterval = null;
 var curSlipData = null;
 
 const SHIFT_COLORS = [
-    {bg: '#cfe2ff', text: '#084298'}, // Blue
-    {bg: '#ffe69c', text: '#997404'}, // Yellow
-    {bg: '#e0cffc', text: '#520dc2'}, // Purple
-    {bg: '#f8d7da', text: '#842029'}, // Red
-    {bg: '#d1e7dd', text: '#0f5132'}, // Green
-    {bg: '#e2e3e5', text: '#41464b'}, // Gray
-    {bg: '#cff4fc', text: '#055160'}, // Cyan
-    {bg: '#ffc2b3', text: '#cc3300'}  // Orange
+    {bg: '#cfe2ff', text: '#084298'},
+    {bg: '#ffe69c', text: '#997404'},
+    {bg: '#e0cffc', text: '#520dc2'},
+    {bg: '#f8d7da', text: '#842029'},
+    {bg: '#d1e7dd', text: '#0f5132'},
+    {bg: '#e2e3e5', text: '#41464b'},
+    {bg: '#cff4fc', text: '#055160'},
+    {bg: '#ffc2b3', text: '#cc3300'}
 ];
 function getShiftColor(index) { return SHIFT_COLORS[index % SHIFT_COLORS.length]; }
 function hexToRgb(hex) {
@@ -491,9 +475,9 @@ function hexToRgb(hex) {
 try { syncQueue = JSON.parse(localStorage.getItem('erpSyncQueue_v9')) || []; } catch(e){}
 
 function g(id) { return document.getElementById(id); }
-function formatRp(n) { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n); }
+function formatRp(n) { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(n) || 0); }
 function parseRp(str) { return parseInt(String(str).replace(/[^0-9]/g, ''), 10) || 0; }
-function cleanRp(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); } 
+function cleanRp(n) { return 'Rp' + Number(n || 0).toLocaleString('id-ID'); } 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function genId(p) { return p + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase(); }
 function oc(fn, id) { return 'onclick="' + fn + '(' + Q + esc(id) + Q + ')"'; }
@@ -592,22 +576,14 @@ function updateDropdowns() {
   if(g('tbMetodeKas')) g('tbMetodeKas').innerHTML = optMetode;
 }
 
-// --- KALKULASI SALDO KAS ---
 function getSaldoKas() {
   var saldo = {};
   db.metode_bayar.forEach(m => saldo[m] = 0);
   db.akuntansi.forEach(a => {
       var d = a.debit.replace(/^Kas\s+(Tunai|QRIS|Transfer)$/i, 'Kas - $1'); 
       var k = a.kredit.replace(/^Kas\s+(Tunai|QRIS|Transfer)$/i, 'Kas - $1'); 
-      
-      if(d.startsWith('Kas - ')) {
-          let m = d.substring(6);
-          saldo[m] = (saldo[m] || 0) + a.nominal;
-      }
-      if(k.startsWith('Kas - ')) {
-          let m = k.substring(6);
-          saldo[m] = (saldo[m] || 0) - a.nominal;
-      }
+      if(d.startsWith('Kas - ')) { let m = d.substring(6); saldo[m] = (saldo[m] || 0) + a.nominal; }
+      if(k.startsWith('Kas - ')) { let m = k.substring(6); saldo[m] = (saldo[m] || 0) - a.nominal; }
   });
   return saldo;
 }
@@ -619,44 +595,26 @@ function renderSaldoKasUI() {
   if(g('saldoKasTutupBuku')) g('saldoKasTutupBuku').innerHTML = html;
 }
 
-// --- COUNTDOWN LISENSI SAAS ---
 function updateSaasCountdown() {
   if(!saasExpiryDate) return;
-  var now = new Date().getTime();
-  var distance = saasExpiryDate - now;
-  var badge = g('saasCountdown');
-  
+  var now = new Date().getTime(), distance = saasExpiryDate - now, badge = g('saasCountdown');
   if (distance < 0) {
     g('saasTimerText').innerText = "WAKTU HABIS";
-    badge.classList.replace('bg-warning', 'bg-danger');
-    badge.classList.replace('text-dark', 'text-white');
-    badge.classList.remove('d-none');
-    lockScreen(true);
-    if(saasInterval) clearInterval(saasInterval);
-    return;
+    badge.classList.replace('bg-warning', 'bg-danger'); badge.classList.replace('text-dark', 'text-white'); badge.classList.remove('d-none');
+    lockScreen(true); if(saasInterval) clearInterval(saasInterval); return;
   }
-  
   var days = Math.floor(distance / (1000 * 60 * 60 * 24));
   var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
   var mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  
   if(days <= 3) badge.classList.replace('bg-warning', 'bg-danger'), badge.classList.replace('text-dark', 'text-white');
-  g('saasTimerText').innerText = `${days}h ${hours}j ${mins}m`;
-  badge.classList.remove('d-none');
+  g('saasTimerText').innerText = `${days}h ${hours}j ${mins}m`; badge.classList.remove('d-none');
 }
 
-// --- HAK AKSES & PIN MANAGER ---
 function lockManager() { isManagerUnlocked = false; g('btnLock').classList.add('d-none'); nav('pos'); toast('Akses Manager Dikunci'); }
 function gantiPinManager() {
   var pinBaru = prompt("Masukkan PIN Manager yang baru (Minimal 6 karakter):");
-  if(pinBaru) {
-    db.pin_manager = String(pinBaru).trim();
-    addToQueue('Pengaturan', 'UPDATE', 'pin_manager', ['pin_manager', JSON.stringify(db.pin_manager)]);
-    setTimeout(processSync, 200);
-    toast('PIN Berhasil Diubah!');
-  }
+  if(pinBaru) { db.pin_manager = String(pinBaru).trim(); addToQueue('Pengaturan', 'UPDATE', 'pin_manager', ['pin_manager', JSON.stringify(db.pin_manager)]); setTimeout(processSync, 200); toast('PIN Berhasil Diubah!'); }
 }
-
 function bukaHakAkses() {
   var cb = g('listAksesMenu').querySelectorAll('.chk-akses');
   cb.forEach(c => c.checked = db.locked_menus.includes(c.value));
@@ -667,37 +625,17 @@ function simpanHakAkses() {
   g('listAksesMenu').querySelectorAll('.chk-akses:checked').forEach(c => menus.push(c.value));
   db.locked_menus = menus;
   addToQueue('Pengaturan', 'UPDATE', 'locked_menus', ['locked_menus', JSON.stringify(db.locked_menus)]);
-  setTimeout(processSync, 200);
-  hideM('modalHakAkses');
-  toast('Hak Akses Disimpan');
+  setTimeout(processSync, 200); hideM('modalHakAkses'); toast('Hak Akses Disimpan');
 }
-
-// PIN AUTH MODAL LOGIC
 function submitPinAuth(e) {
-  e.preventDefault();
-  var p = g('pinAuthInput').value;
+  e.preventDefault(); var p = g('pinAuthInput').value;
   if(p === db.pin_manager) {
-    isManagerUnlocked = true;
-    hideM('modalPinAuth');
-    g('pinAuthInput').value = '';
-    g('pinAuthError').classList.add('d-none');
-    g('btnLock').classList.remove('d-none');
-    toast('Akses Dibuka');
-    if(pendingTabNav) executeNav(pendingTabNav);
-  } else {
-    g('pinAuthError').classList.remove('d-none');
-    g('pinAuthInput').value = '';
-    g('pinAuthInput').focus();
-  }
+    isManagerUnlocked = true; hideM('modalPinAuth'); g('pinAuthInput').value = ''; g('pinAuthError').classList.add('d-none'); g('btnLock').classList.remove('d-none');
+    toast('Akses Dibuka'); if(pendingTabNav) executeNav(pendingTabNav);
+  } else { g('pinAuthError').classList.remove('d-none'); g('pinAuthInput').value = ''; g('pinAuthInput').focus(); }
 }
-function cancelPinAuth() {
-  hideM('modalPinAuth');
-  g('pinAuthInput').value = '';
-  g('pinAuthError').classList.add('d-none');
-  pendingTabNav = '';
-}
+function cancelPinAuth() { hideM('modalPinAuth'); g('pinAuthInput').value = ''; g('pinAuthError').classList.add('d-none'); pendingTabNav = ''; }
 
-// --- PROFIL USAHA ---
 function showProfilUsaha() {
   g('puNama').value = TOKO.nama || ''; g('puAlamat').value = TOKO.alamat || '';
   g('puTelp').value = TOKO.telp || ''; g('puLogo').value = TOKO.logo || ''; showM('modalProfilUsaha');
@@ -707,22 +645,15 @@ function simpanProfilUsaha(e) {
   TOKO.nama = g('puNama').value; TOKO.alamat = g('puAlamat').value; TOKO.telp = g('puTelp').value; TOKO.logo = g('puLogo').value;
   applyTokoProfile(TOKO);
   addToQueue('Pengaturan', 'UPDATE', 'profil_usaha', ['profil_usaha', JSON.stringify(TOKO)]);
-  setTimeout(processSync, 200);
-  hideM('modalProfilUsaha'); toast('Profil Usaha Tersimpan');
+  setTimeout(processSync, 200); hideM('modalProfilUsaha'); toast('Profil Usaha Tersimpan');
 }
 
 // --- POS & CART ---
-function cekGuestPos() { 
-  var isGuest = g('posPelanggan').value === "";
-  g('posGuestName').classList.toggle('d-none', !isGuest); 
-}
-function getCustPosName() { 
-  var val = g('posPelanggan').value;
-  return val ? val : (g('posGuestName').value.trim() || 'Pelanggan Umum'); 
-}
+function cekGuestPos() { var isGuest = g('posPelanggan').value === ""; g('posGuestName').classList.toggle('d-none', !isGuest); }
+function getCustPosName() { var val = g('posPelanggan').value; return val ? val : (g('posGuestName').value.trim() || 'Pelanggan Umum'); }
 
 function getPosTotalNow() {
-  var subtotal = cart.reduce((s,i) => s + i.harga*i.qty, 0);
+  var subtotal = cart.reduce((s,i) => s + (Number(i.harga)||0) * (Number(i.qty)||0), 0);
   var diskonMember = 0;
   var selectedMember = db.member.find(m => m.nama === g('posPelanggan').value);
   if (selectedMember) {
@@ -753,45 +684,21 @@ function renderQuickCashBtns(total) {
   candidates = candidates.sort((a,b) => a-b).slice(0, 4);
   box.innerHTML = candidates.map((amt, idx) => `<button type="button" class="btn btn-sm ${idx===0?'btn-outline-secondary':'btn-outline-primary'} py-0 px-2" style="font-size:0.7rem" onclick="setUangDibayar(${amt})">${idx===0?'Uang Pas':cleanRp(amt)}</button>`).join('');
 }
-
-function setUangDibayar(amt) {
-  g('posUangDibayar').value = amt;
-  hitungKembalian();
-}
-
+function setUangDibayar(amt) { g('posUangDibayar').value = amt; hitungKembalian(); }
 function toggleTunaiBox() {
-  var box = g('boxTunai');
-  if(!box) return;
-  var mtd = g('metodeBayar').value;
-  var st = g('statusBayar').value;
+  var box = g('boxTunai'); if(!box) return;
+  var mtd = g('metodeBayar').value, st = g('statusBayar').value;
   var show = isMetodeTunai(mtd) && st === 'Lunas';
   box.classList.toggle('d-none', !show);
-  if(show) {
-      var info = getPosTotalNow();
-      renderQuickCashBtns(info.total);
-      hitungKembalian();
-  }
+  if(show) { var info = getPosTotalNow(); renderQuickCashBtns(info.total); hitungKembalian(); }
 }
-
 function hitungKembalian() {
-  var el = g('posKembalian');
-  if(!el) return;
-  var info = getPosTotalNow();
-  var raw = g('posUangDibayar').value;
-  if(raw === '' || raw == null) {
-      el.innerText = formatRp(0);
-      el.className = 'fw-bold text-muted';
-      return;
-  }
-  var dibayar = parseInt(raw, 10) || 0;
-  var selisih = dibayar - info.total;
-  if(selisih < 0) {
-      el.innerText = 'Kurang ' + formatRp(Math.abs(selisih));
-      el.className = 'fw-bold text-danger';
-  } else {
-      el.innerText = formatRp(selisih);
-      el.className = 'fw-bold text-success';
-  }
+  var el = g('posKembalian'); if(!el) return;
+  var info = getPosTotalNow(), raw = g('posUangDibayar').value;
+  if(raw === '' || raw == null) { el.innerText = formatRp(0); el.className = 'fw-bold text-muted'; return; }
+  var dibayar = parseInt(raw, 10) || 0, selisih = dibayar - info.total;
+  if(selisih < 0) { el.innerText = 'Kurang ' + formatRp(Math.abs(selisih)); el.className = 'fw-bold text-danger'; }
+  else { el.innerText = formatRp(selisih); el.className = 'fw-bold text-success'; }
 }
 
 function cariKatalog() {
@@ -802,14 +709,18 @@ function cariKatalog() {
 }
 function addToCart(id) {
   var p = db.produk.find(x => x.id === id); if(!p) return;
-  var e = cart.find(c => c.id === id); if(e) e.qty++; else cart.push({id: p.id, nama: p.nama, harga: p.harga, qty: 1});
+  var e = cart.find(c => c.id === id); if(e) { e.qty++; e.harga = Number(p.harga)||0; } else cart.push({id: p.id, nama: p.nama, harga: Number(p.harga)||0, qty: 1});
   renderCart();
 }
 function kurangiItem(i) { if(cart[i].qty > 1) cart[i].qty--; else cart.splice(i,1); renderCart(); }
 
 function renderCart() {
   var count = 0;
-  var h = cart.map((c, i) => { count += c.qty; return `<div class="tint p-2 mb-2 d-flex justify-content-between align-items-center"><div class="flex-grow-1 pe-2" style="min-width:0"><div class="fw-bold small text-truncate">${esc(c.nama)}</div><div class="small fw-bold" style="color:var(--c5)">${formatRp(c.harga)}</div></div><div class="d-flex align-items-center bg-white border rounded-3"><button class="btn btn-sm" onclick="kurangiItem(${i})"><i class="fa-solid fa-minus"></i></button><span class="fw-bold px-1">${c.qty}</span><button class="btn btn-sm" ${oc('addToCart', c.id)}><i class="fa-solid fa-plus"></i></button></div></div>`; }).join('');
+  var h = cart.map((c, i) => {
+    var sub = (Number(c.harga)||0) * (Number(c.qty)||0);
+    count += c.qty;
+    return `<div class="tint p-2 mb-2 d-flex justify-content-between align-items-center"><div class="flex-grow-1 pe-2" style="min-width:0"><div class="fw-bold small text-truncate">${esc(c.nama)}</div><div class="text-muted" style="font-size:0.7rem">${formatRp(c.harga)} &times; ${c.qty}</div><div class="small fw-bold" style="color:var(--c5)">${formatRp(sub)}</div></div><div class="d-flex align-items-center bg-white border rounded-3"><button class="btn btn-sm" onclick="kurangiItem(${i})"><i class="fa-solid fa-minus"></i></button><span class="fw-bold px-1">${c.qty}</span><button class="btn btn-sm" ${oc('addToCart', c.id)}><i class="fa-solid fa-plus"></i></button></div></div>`;
+  }).join('');
   
   var info = getPosTotalNow();
   var subtotal = info.subtotal, diskonMember = info.diskonMember, diskonGlobal = info.diskonGlobal, diskonPersen = info.diskonPersen, manualDiskon = info.manualDiskon, total = info.total;
@@ -847,7 +758,7 @@ function loadBookingKeCart(idBk) {
   else { g('posPelanggan').value = ""; g('posGuestName').value = bk.pelanggan; g('posGuestName').classList.remove('d-none'); }
   
   g('posRefBookingId').value = bk.id; cart = [];
-  try { let items = JSON.parse(bk.layanan); items.forEach(it => { let p = db.produk.find(x => x.id === it.id); if(p) cart.push({id: p.id, nama: p.nama, harga: p.harga, qty: it.qty}); }); } catch(e) { toast("Data layanan booking lama."); }
+  try { let items = JSON.parse(bk.layanan); items.forEach(it => { let p = db.produk.find(x => x.id === it.id); if(p) cart.push({id: p.id, nama: p.nama, harga: Number(p.harga)||0, qty: Number(it.qty)||1}); }); } catch(e) { toast("Data layanan booking lama."); }
   renderCart(); toggleCart(true);
 }
 
@@ -876,7 +787,12 @@ function prosesCheckout() {
       kembalian = uangDibayar - total;
   }
 
-  var detail = cart.map(c => `${c.nama}(x${c.qty})`).join(', ');
+  var detail = cart.map(c => {
+    var h = Number(c.harga) || 0;
+    var q = Number(c.qty) || 1;
+    var sub = h * q;
+    return `${c.nama}(x${q} @${h} =${sub})`;
+  }).join(', ');
   if (potonganPersen > 0) detail += ` | Diskon Persen (${diskonPersenTotal}%): -${formatRp(potonganPersen)}`;
   if (manualDiskon > 0) detail += ` | Diskon Manual: -${formatRp(manualDiskon)}`;
   if (uangDibayar !== null) detail += ` | Tunai: ${formatRp(uangDibayar)} | Kembali: ${formatRp(kembalian)}`;
@@ -912,9 +828,7 @@ function lunasiPiutang(idTx) {
   if(!prmt) return;
   var mtd = db.metode_bayar.find(m => m.toLowerCase() === prmt.trim().toLowerCase());
   if(!mtd) return alert("Metode Kas tidak valid! Batal melunasi.");
-  
   if(!confirm('Konfirmasi pelunasan dengan ' + mtd + '?')) return;
-  
   tx.status = 'Lunas'; tx.metode = mtd; tx.log = 'Dilunasi pd ' + new Date().toLocaleDateString('id-ID');
   var idJr = genId('JR'), tgl = new Date().toISOString();
   db.akuntansi.push({ id: idJr, tgl: tgl, ket: 'Pelunasan ['+idTx+']', debit: 'Kas - '+mtd, kredit: 'Piutang Usaha', nominal: tx.total, status: 'Aktif' });
@@ -927,7 +841,6 @@ function batalTransaksi(idTx) {
   var tx = findTx(idTx); if(!tx) return;
   var isClosed = db.akuntansi.find(a => a.ket.includes(`[${idTx}]`) && a.status.startsWith('Closed_'));
   if(isClosed) return alert('Transaksi ini sudah Tutup Buku, tidak bisa di VOID.');
-
   tx.status = 'Batal'; tx.log = 'VOID: ' + alasan;
   var idJr = genId('JR'), tgl = new Date().toISOString();
   db.akuntansi.push({ id: idJr, tgl: tgl, ket: 'VOID ['+idTx+']', debit: 'Pendapatan Jasa', kredit: 'Kas - '+tx.metode, nominal: tx.total, status:'Aktif' });
@@ -936,8 +849,36 @@ function batalTransaksi(idTx) {
   renderAll(); toast('Transaksi dibatalkan');
 }
 
-// --- STRUK ---
-function parseItems(d) { return String(d).split(' | ')[0].split(', ').map(s => { var i = s.lastIndexOf('(x'); if(i>0 && s.endsWith(')')) { var q = parseInt(s.slice(i+2,-1),10); if(q>0) return {n:s.slice(0,i), q:q}; } return {n:s, q:1}; }); }
+// --- STRUK & RINCIAN ITEM DETAIL ---
+function parseItems(d) {
+  var rawPart = String(d || '').split(' | ')[0];
+  return rawPart.split(', ').filter(Boolean).map(s => {
+    // Format baru: Nama(x2 @15000 =30000) atau format lama: Nama(x2)
+    var matchFull = s.match(/^(.*)\(x(\d+)\s+@(\d+)\s+=(\d+)\)$/);
+    if (matchFull) {
+      return {
+        n: matchFull[1],
+        q: parseInt(matchFull[2], 10) || 1,
+        harga: parseInt(matchFull[3], 10) || 0,
+        sub: parseInt(matchFull[4], 10) || 0
+      };
+    }
+    var i = s.lastIndexOf('(x');
+    if (i > 0 && s.endsWith(')')) {
+      var q = parseInt(s.slice(i + 2, -1), 10);
+      if (q > 0) {
+        var namaItem = s.slice(0, i);
+        var pMaster = db.produk.find(x => x.nama === namaItem);
+        var hrgMaster = pMaster ? (Number(pMaster.harga) || 0) : 0;
+        return { n: namaItem, q: q, harga: hrgMaster, sub: hrgMaster * q };
+      }
+    }
+    var pSingle = db.produk.find(x => x.nama === s);
+    var hSingle = pSingle ? (Number(pSingle.harga) || 0) : 0;
+    return { n: s, q: 1, harga: hSingle, sub: hSingle };
+  });
+}
+
 function getStrukCashInfo(tx) {
   var bayar = tx.uangDibayar != null ? Number(tx.uangDibayar) : null;
   var kembali = tx.kembalian != null ? Number(tx.kembalian) : null;
@@ -952,60 +893,81 @@ function getStrukCashInfo(tx) {
   if (bayar != null && kembali == null) kembali = Math.max(0, bayar - (Number(tx.total) || 0));
   return { bayar: bayar, kembali: kembali };
 }
+
 function cetakStrukUlang(id) { var t = findTx(id); if(t) { hideM('modalRiwayat'); setTimeout(()=>bukaStruk(t,'SALINAN STRUK'), 350); } }
+
 function drawStruk(tx, hd) {
-  var S=2, W=380, L=30, R=W-30, CX=W/2, y=0;
+  var S=2, W=380, L=24, R=W-24, CX=W/2, y=0;
   var items = parseItems(tx.detail);
   var cashInfo = getStrukCashInfo(tx);
-  var estHeight = 520 + (items.length * 40); 
+  var estHeight = 560 + (items.length * 56); 
   var cc = document.createElement('canvas'); cc.width = W*S; cc.height = estHeight*S;
   var c = cc.getContext('2d'); c.scale(S,S);
   
   c.fillStyle='#fff'; c.fillRect(0,0,W,estHeight); 
   function txt(t,x,font,col,al='left') { c.font=font; c.fillStyle=col; c.textAlign=al; c.fillText(t,x,y); }
-  function row(a,b) { y+=24; txt(a,L,'400 13px monospace','#333'); txt(b,R,'700 13px monospace','#000','right'); }
-  function sep(){ y+=15; c.strokeStyle='#ccc'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(L,y); c.lineTo(R,y); c.stroke(); y+=5; c.setLineDash([]); }
+  function row(a,b) { y+=22; txt(a,L,'400 12.5px monospace','#333'); txt(b,R,'700 12.5px monospace','#000','right'); }
+  function sep(){ y+=14; c.strokeStyle='#ccc'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(L,y); c.lineTo(R,y); c.stroke(); y+=6; c.setLineDash([]); }
 
-  y=40; 
+  y=36; 
   if(imgLogoUsaha.src && imgLogoUsaha.complete && imgLogoUsaha.naturalWidth > 0) {
       var aspect = imgLogoUsaha.naturalWidth / imgLogoUsaha.naturalHeight;
-      var lw = 90, lh = 90/aspect;
+      var lw = 84, lh = 84/aspect;
       c.drawImage(imgLogoUsaha, CX - lw/2, y, lw, lh);
-      y += lh + 25;
-      txt(TOKO.nama, CX, 'bold 20px serif', '#000', 'center');
+      y += lh + 22;
+      txt(TOKO.nama, CX, 'bold 19px serif', '#000', 'center');
   } else {
-      c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--c5'); c.beginPath(); c.arc(CX,y+22,26,0,7); c.fill();
-      c.fillStyle='#fff'; c.textAlign='center'; c.font='bold 24px serif'; c.fillText(TOKO.nama.charAt(0).toUpperCase(), CX, y+30);
-      y+=70; txt(TOKO.nama, CX, 'bold 20px serif', '#000', 'center');
+      c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--c5'); c.beginPath(); c.arc(CX,y+20,24,0,7); c.fill();
+      c.fillStyle='#fff'; c.textAlign='center'; c.font='bold 22px serif'; c.fillText(TOKO.nama.charAt(0).toUpperCase(), CX, y+28);
+      y+=64; txt(TOKO.nama, CX, 'bold 19px serif', '#000', 'center');
   }
   
-  y+=20; txt(TOKO.alamat, CX, '12px sans-serif', '#555', 'center');
-  if(TOKO.telp) { y+=15; txt(TOKO.telp, CX, '12px sans-serif', '#555', 'center'); }
-  y+=30; txt(hd, CX, 'bold 14px sans-serif', '#000', 'center'); y+=10;
+  y+=18; txt(TOKO.alamat, CX, '11.5px sans-serif', '#555', 'center');
+  if(TOKO.telp) { y+=15; txt(TOKO.telp, CX, '11.5px sans-serif', '#555', 'center'); }
+  y+=26; txt(hd, CX, 'bold 13.5px sans-serif', '#000', 'center'); y+=8;
   sep();
-  row('ID Transaksi', tx.id); row('Waktu', formatTanggalJamStruk(tx.tgl)); row('Pelanggan', namaTampil(tx.pelanggan)); row('Tipe Bayar', tx.metode);
+  row('ID Transaksi', tx.id);
+  row('Waktu', formatTanggalJamStruk(tx.tgl));
+  row('Pelanggan', namaTampil(tx.pelanggan));
+  row('Tipe Bayar', tx.metode);
   if(tx.handler) { row('Kasir/Tim', tx.handler); }
   sep();
-  txt('Rincian Pesanan', L, 'bold 12px sans-serif', '#888'); y+=10;
-  items.forEach(it => { y+=20; txt(it.n, L, '600 14px sans-serif', '#000'); txt('x'+it.q, R, 'bold 14px sans-serif', '#000', 'right'); });
+  txt('Rincian Item (Qty x Satuan = Total)', L, 'bold 11.5px sans-serif', '#666'); y+=8;
+
+  var sumItems = 0;
+  items.forEach(it => {
+    var subVal = it.sub > 0 ? it.sub : (it.harga * it.q);
+    sumItems += subVal;
+    y += 20;
+    txt(it.n, L, '700 13px sans-serif', '#000');
+    y += 17;
+    txt(`${it.q} x ${cleanRp(it.harga)}`, L + 6, '400 12px monospace', '#444');
+    txt(cleanRp(subVal), R, '700 12.5px monospace', '#000', 'right');
+  });
+
+  if (sumItems > 0) {
+    sep();
+    row('Subtotal Item', formatRp(sumItems));
+  }
   
-  if(tx.detail.includes('| Diskon Persen')) { y+=20; txt('Diskon', L, '600 14px sans-serif', '#d9534f'); txt(tx.detail.split('| Diskon Persen')[1].split('|')[0].replace(/[^0-9-Rp.]/g,''), R, 'bold 14px sans-serif', '#d9534f', 'right'); }
-  if(tx.detail.includes('| Diskon Manual')) { y+=20; txt('Potongan', L, '600 14px sans-serif', '#d9534f'); txt(tx.detail.split('| Diskon Manual')[1].split('|')[0].replace(/[^0-9-Rp.]/g,''), R, 'bold 14px sans-serif', '#d9534f', 'right'); }
+  if(tx.detail.includes('| Diskon Persen')) { y+=20; txt('Diskon', L, '600 13px sans-serif', '#d9534f'); txt(tx.detail.split('| Diskon Persen')[1].split('|')[0].replace(/[^0-9-Rp.]/g,''), R, 'bold 13px sans-serif', '#d9534f', 'right'); }
+  if(tx.detail.includes('| Diskon Manual')) { y+=20; txt('Potongan', L, '600 13px sans-serif', '#d9534f'); txt(tx.detail.split('| Diskon Manual')[1].split('|')[0].replace(/[^0-9-Rp.]/g,''), R, 'bold 13px sans-serif', '#d9534f', 'right'); }
   
   sep();
-  y+=25; txt('TOTAL BAYAR', L, 'bold 14px sans-serif', '#000'); txt(formatRp(tx.total), R, 'bold 22px serif', '#000', 'right');
+  y+=24; txt('TOTAL BAYAR', L, 'bold 13.5px sans-serif', '#000'); txt(formatRp(tx.total), R, 'bold 20px serif', '#000', 'right');
   if(isMetodeTunai(tx.metode) && cashInfo.bayar != null) {
-      y+=24; txt('Uang Tunai', L, '600 13px monospace', '#333'); txt(formatRp(cashInfo.bayar), R, '700 13px monospace', '#000', 'right');
-      y+=22; txt('Kembalian', L, '700 13px monospace', '#047857'); txt(formatRp(cashInfo.kembali), R, '700 14px monospace', '#047857', 'right');
+      y+=22; txt('Uang Tunai', L, '600 12.5px monospace', '#333'); txt(formatRp(cashInfo.bayar), R, '700 12.5px monospace', '#000', 'right');
+      y+=21; txt('Kembalian', L, '700 12.5px monospace', '#047857'); txt(formatRp(cashInfo.kembali), R, '700 13.5px monospace', '#047857', 'right');
   }
-  y+=30; txt('*** ' + tx.status.toUpperCase() + ' ***', CX, 'bold 16px sans-serif', tx.status==='Lunas'?'#047857':'#b91c1c', 'center');
-  y+=40; txt('Terima kasih atas kunjungan Anda!', CX, '12px sans-serif', '#555', 'center');
+  y+=28; txt('*** ' + tx.status.toUpperCase() + ' ***', CX, 'bold 15px sans-serif', tx.status==='Lunas'?'#047857':'#b91c1c', 'center');
+  y+=34; txt('Terima kasih atas kunjungan Anda!', CX, '11.5px sans-serif', '#555', 'center');
   
-  var H=y+30; 
+  var H=y+26; 
   var out = document.createElement('canvas'); out.width=W*S; out.height=H*S;
   var o = out.getContext('2d'); o.scale(S,S); o.drawImage(cc,0,0,W*S,H*S,0,0,W,H);
   return Promise.resolve(out);
 }
+
 function bukaStruk(tx, hd) {
   var ctx = { tx: tx, hd: hd, cv: null }; SC = ctx;
   var m = db.member.find(x => tx.pelanggan.includes(x.nama)); g('strukWA').value = m ? normWA(m.hp) : '';
@@ -1045,16 +1007,17 @@ async function btConnect() {
   throw new Error('Printer tidak valid');
 }
 async function btSend(ch, data) { for(let i=0; i<data.length; i+=100) { let p=Uint8Array.from(data.slice(i,i+100)); if(ch.properties.writeWithoutResponse) await ch.writeValueWithoutResponse(p); else await ch.writeValue(p); await new Promise(r=>setTimeout(r,40)); } }
+
 function escPos(tx, hd) {
   var W=32, o=[]; 
   var cashInfo = getStrukCashInfo(tx);
-  function raw(...a){o.push(...a);} function line(s){ for(let i=0;i<s.length;i++) o.push(s.charCodeAt(i)); o.push(10); } function sep(){line('--------------------------------');} function row(l,r){ l=String(l);r=String(r); l=l.slice(0,Math.max(1,W-r.length-1)); line(l+' '.repeat(W-l.length-r.length)+r); }
+  function raw(...a){o.push(...a);}
+  function line(s){ for(let i=0;i<s.length;i++) o.push(s.charCodeAt(i)); o.push(10); }
+  function sep(){line('--------------------------------');}
+  function row(l,r){ l=String(l);r=String(r); l=l.slice(0,Math.max(1,W-r.length-1)); line(l+' '.repeat(Math.max(1,W-l.length-r.length))+r); }
   
-  if (TOKO.nama.length > 16) {
-      raw(27,64, 27,97,1, 27,69,1); 
-  } else {
-      raw(27,64, 27,97,1, 29,33,17); 
-  }
+  if (TOKO.nama.length > 16) { raw(27,64, 27,97,1, 27,69,1); }
+  else { raw(27,64, 27,97,1, 29,33,17); }
   line(TOKO.nama);
   if (TOKO.nama.length <= 16) raw(29,33,0); 
   raw(27,69,0, 29,33,0); 
@@ -1066,7 +1029,18 @@ function escPos(tx, hd) {
   row('Bayar', tx.metode);
   if(tx.handler) { row('Staf', tx.handler); }
   sep();
-  parseItems(tx.detail).forEach(i=>row(i.n, 'x'+i.q)); 
+
+  var sumItems = 0;
+  parseItems(tx.detail).forEach(it => {
+    var subVal = it.sub > 0 ? it.sub : (it.harga * it.q);
+    sumItems += subVal;
+    line(it.n.slice(0, W));
+    row(`  ${it.q}x${cleanRp(it.harga)}`, cleanRp(subVal));
+  });
+  if (sumItems > 0) {
+    sep();
+    row('Subtotal', cleanRp(sumItems));
+  }
   if(tx.detail.includes('| Diskon Persen')) row('Diskon', tx.detail.split('| Diskon Persen')[1].split('|')[0].replace(/[^0-9-Rp.]/g,''));
   if(tx.detail.includes('| Diskon Manual')) row('Potongan', tx.detail.split('| Diskon Manual')[1].split('|')[0].replace(/[^0-9-Rp.]/g,''));
   sep();
@@ -1078,12 +1052,20 @@ function escPos(tx, hd) {
   row('Status', tx.status); sep();
   raw(27,97,1); line('Terima kasih!'); raw(27,100,4, 29,86,66,0); return o;
 }
+
 function strukCetakBT() {
   if(!SC) return;
   var cashInfo = getStrukCashInfo(SC.tx);
   btConnect().then(ch => btSend(ch, escPos(SC.tx, SC.hd))).then(() => toast('Mencetak...'))
   .catch(e => { if(e.name==='NotFoundError')return; if(confirm('Printer BT gagal/tidak didukung. Cetak lewat browser?')) {
-    var html = parseItems(SC.tx.detail).map(i=>`<div style="display:flex;justify-content:space-between;font-size:12px"><span>${esc(i.n)}</span><span>x${i.q}</span></div>`).join('');
+    var items = parseItems(SC.tx.detail);
+    var sumItems = 0;
+    var html = items.map(it => {
+      var subVal = it.sub > 0 ? it.sub : (it.harga * it.q);
+      sumItems += subVal;
+      return `<div style="margin-bottom:4px"><div style="font-weight:bold;font-size:12px">${esc(it.n)}</div><div style="display:flex;justify-content:space-between;font-size:11px"><span>${it.q} &times; ${cleanRp(it.harga)}</span><span>${cleanRp(subVal)}</span></div></div>`;
+    }).join('');
+    if(sumItems > 0) html += `<div style="border-top:1px dashed #000;display:flex;justify-content:space-between;font-size:11px;padding-top:4px;margin-top:4px"><span>Subtotal</span><span>${cleanRp(sumItems)}</span></div>`;
     if(SC.tx.detail.includes('| Diskon Persen')) html += `<div style="display:flex;justify-content:space-between;font-size:12px;color:red"><span>Diskon</span><span>${SC.tx.detail.split('| Diskon Persen')[1].split('|')[0].replace(/[^0-9-Rp.]/g,'')}</span></div>`;
     if(SC.tx.detail.includes('| Diskon Manual')) html += `<div style="display:flex;justify-content:space-between;font-size:12px;color:red"><span>Potongan</span><span>${SC.tx.detail.split('| Diskon Manual')[1].split('|')[0].replace(/[^0-9-Rp.]/g,'')}</span></div>`;
     var cashHtml = '';
@@ -1114,13 +1096,11 @@ function updateBadgeLayananBooking() {
   g('bLayananLabel').innerText = totalQty > 0 ? `${totalQty} Item Terpilih` : 'Pilih Item (0)';
   g('bLayananData').value = JSON.stringify(bookingCart);
 }
-
 function simpanBooking(e) {
   e.preventDefault();
   if(bookingCart.length===0) return alert('Pilih minimal 1 layanan!');
   var idEdit = g('bIdValue').value, plg = getCustBookingName(), wkt = g('bWaktu').value, dataLay = JSON.stringify(bookingCart);
   var total = bookingCart.reduce((s,i) => { let p = db.produk.find(x=>x.id===i.id); return s + (p?p.harga*i.qty:0); }, 0);
-  
   if (idEdit) {
     var ix = db.booking.findIndex(b=>b.id===idEdit); if(ix>-1) { db.booking[ix] = {id:idEdit, waktu:wkt, pelanggan:plg, layanan:dataLay, status:db.booking[ix].status, total:total}; addToQueue('Booking','UPDATE',idEdit,[idEdit,wkt,plg,dataLay,db.booking[ix].status,total]); }
   } else {
@@ -1138,7 +1118,6 @@ function editBooking(id) {
 }
 function hapusBooking(id) { if(confirm('Hapus antrean ini?')) { db.booking=db.booking.filter(b=>b.id!==id); addToQueue('Booking','DELETE',id,null); renderAll(); } }
 function batalEditBooking() { g('formBooking').reset(); g('bIdValue').value=''; bookingCart=[]; updateBadgeLayananBooking(); g('btnSimpanB').innerText='Buat'; g('btnBatalB').style.display='none'; g('bPelanggan').value=""; cekGuestBooking(); }
-
 function renderBooking() {
   var act = db.booking.filter(b => b.status === 'Menunggu');
   g('posPanggilBooking').innerHTML = '<option value="">-- Pilih Antrean Aktif --</option>' + act.map(b => `<option value="${esc(b.id)}">${esc(b.pelanggan)} - ${formatRp(b.total)}</option>`).join('');
@@ -1160,7 +1139,6 @@ function simpanMember(e) {
 function editMember(id) { var m=db.member.find(x=>x.id===id); if(m){ g('mIdValue').value=m.id; g('mNama').value=m.nama; g('mHP').value=m.hp; g('mLevel').value=m.level; g('mStatus').value=m.status; g('btnSimpanM').innerText='Update'; g('btnBatalM').style.display='block'; g('mNama').scrollIntoView(); } }
 function batalEditMember() { g('formMember').reset(); g('mIdValue').value=''; g('btnSimpanM').innerText='Simpan'; g('btnBatalM').style.display='none'; }
 function hapusMember(id) { if(confirm('Hapus member permanen?')) { db.member=db.member.filter(m=>m.id!==id); addToQueue('Member','DELETE',id,null); renderAll(); } }
-
 function bukaSettingDiskonGlobal() {
   var dg = db.diskon_global || {aktif:false, diskon:0, hari:[]};
   g('dgAktif').checked = dg.aktif; g('dgDiskon').value = dg.diskon;
@@ -1172,44 +1150,30 @@ function simpanDiskonGlobal() {
   var hari = []; g('dgHari').querySelectorAll('input[type="checkbox"]:checked').forEach(c => hari.push(parseInt(c.value)));
   db.diskon_global = { aktif: g('dgAktif').checked, diskon: parseFloat(g('dgDiskon').value) || 0, hari: hari };
   addToQueue('Pengaturan', 'UPDATE', 'diskon_global', ['diskon_global', JSON.stringify(db.diskon_global)]);
-  setTimeout(processSync, 200);
-  hideM('modalDiskonGlobal'); toast('Diskon Event Disimpan'); renderCart();
+  setTimeout(processSync, 200); hideM('modalDiskonGlobal'); toast('Diskon Event Disimpan'); renderCart();
 }
-
 function bukaKartuMember(id) {
   var m=db.member.find(x=>x.id===id); if(!m) return;
   var cv = g('canvasKartu'), c = cv.getContext('2d'), W=600, H=380, S=2;
   cv.width=W*S; cv.height=H*S; c.scale(S,S);
-  
-  var grd = c.createLinearGradient(0,0,W,H);
-  var lvl = m.level.toLowerCase();
-  var textColor = '#fff';
+  var grd = c.createLinearGradient(0,0,W,H); var lvl = m.level.toLowerCase(); var textColor = '#fff';
   if(lvl.includes('gold')) { grd.addColorStop(0, '#DAA520'); grd.addColorStop(1, '#F8E871'); textColor = '#1a1a1a'; }
   else if(lvl.includes('silver')) { grd.addColorStop(0, '#757F9A'); grd.addColorStop(1, '#D7DDE8'); textColor = '#1a1a1a'; }
   else if(lvl.includes('bronze')) { grd.addColorStop(0, '#804A00'); grd.addColorStop(1, '#D2853D'); textColor = '#fff'; }
   else { grd.addColorStop(0, getComputedStyle(document.documentElement).getPropertyValue('--c7')); grd.addColorStop(1, getComputedStyle(document.documentElement).getPropertyValue('--c5')); }
-  
   c.fillStyle=grd; c.beginPath(); c.roundRect(0,0,W,H,20); c.fill();
-  c.fillStyle = textColor === '#fff' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)'; 
-  c.beginPath(); c.roundRect(50, 140, 60, 45, 8); c.fill();
-  
-  c.fillStyle = textColor; c.textAlign='left';
-  c.font='bold 28px serif'; c.fillText(TOKO.nama, 50, 70);
+  c.fillStyle = textColor === '#fff' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)'; c.beginPath(); c.roundRect(50, 140, 60, 45, 8); c.fill();
+  c.fillStyle = textColor; c.textAlign='left'; c.font='bold 28px serif'; c.fillText(TOKO.nama, 50, 70);
   c.font='16px sans-serif'; c.fillText('MEMBER CARD', 50, 100);
-  c.font='italic 20px sans-serif'; c.fillStyle = textColor === '#fff' ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)'; 
-  c.textAlign='right'; c.fillText(m.level.toUpperCase(), W-50, 70);
-  
-  c.fillStyle = textColor; c.textAlign='left'; c.font='bold 28px monospace';
-  var fmtId = m.id.replace(/(.{4})/g, '$1 ').trim(); c.fillText(fmtId, 50, 240);
+  c.font='italic 20px sans-serif'; c.fillStyle = textColor === '#fff' ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)'; c.textAlign='right'; c.fillText(m.level.toUpperCase(), W-50, 70);
+  c.fillStyle = textColor; c.textAlign='left'; c.font='bold 28px monospace'; c.fillText(m.id.replace(/(.{4})/g, '$1 ').trim(), 50, 240);
   c.font='bold 22px sans-serif'; c.fillText(m.nama.toUpperCase(), 50, 310);
-  c.font='14px sans-serif'; c.fillStyle = textColor === '#fff' ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)'; 
-  c.fillText('Member Sejak: ' + m.tgl, 50, 335);
+  c.font='14px sans-serif'; c.fillStyle = textColor === '#fff' ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)'; c.fillText('Member Sejak: ' + m.tgl, 50, 335);
   showM('modalKartuMember');
 }
 function simpanKartuJPG() {
   g('canvasKartu').toBlob(b => { var a = document.createElement('a'); a.href=URL.createObjectURL(b); a.download='MemberCard.jpg'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/jpeg', 1.0);
 }
-
 function renderMember() { 
   g('listMember').innerHTML = db.member.map(m => {
     var bgSt = m.status==='Aktif'?'bg-success':(m.status==='Nonaktif'?'bg-warning':'bg-danger');
@@ -1230,19 +1194,15 @@ function simpanKaryawan(e) {
 function editKaryawan(id) { var k=db.karyawan.find(x=>x.id===id); if(k){ g('kIdValue').value=k.id; g('kNama').value=k.nama; g('kPosisi').value=k.posisi; g('kGaji').value=k.gaji; g('kKomisi').value=k.komisi; g('kBonus').value=k.bonus; g('kLembur').value=k.lembur; g('kStatus').value=k.status; g('btnSimpanK').innerText='Update'; g('btnBatalK').style.display='block'; g('kNama').scrollIntoView(); } }
 function batalEditKaryawan() { g('formKaryawan').reset(); g('kIdValue').value=''; g('btnSimpanK').innerText='Simpan'; g('btnBatalK').style.display='none'; }
 function hapusKaryawan(id) { if(confirm('Hapus permanen karyawan ini?')) { db.karyawan=db.karyawan.filter(k=>k.id!==id); addToQueue('Karyawan','DELETE',id,null); renderAll(); } }
-
 function renderKaryawan() {
   g('tabelKaryawan').innerHTML = db.karyawan.map(k => {
     var act = `<button class="btn btn-sm btn-outline-primary p-1 me-1" title="Edit" ${oc('editKaryawan',k.id)}><i class="fa-solid fa-pen"></i></button><button class="btn btn-sm btn-outline-danger p-1 me-1" title="Hapus" ${oc('hapusKaryawan',k.id)}><i class="fa-solid fa-trash"></i></button><button class="btn btn-sm btn-success p-1" title="Hitung Gaji" ${oc('bukaSlipGaji',k.id)}><i class="fa-solid fa-money-bill-wave"></i> Gaji</button>`;
     return `<tr class="${k.status==='Resign'?'table-light text-muted':''}"><td><div class="fw-bold">${esc(k.nama)}</div><small class="text-muted">${k.status}</small></td><td>${esc(k.posisi)}</td><td class="fw-bold text-success">${formatRp(k.gaji)}</td><td>${k.komisi}%</td><td>${formatRp(k.bonus+k.lembur)}</td><td class="text-center text-nowrap">${act}</td></tr>`;
   }).join('');
 }
-
-// LOGIK PENGGAJIAN (DILIHAT DARI SLIP GAJI)
 function bukaSlipGaji(id) {
   var k = db.karyawan.find(x => x.id === id); if(!k) return;
-  g('sgNama').innerText = k.nama; g('sgId').value = k.id;
-  g('sgBulan').value = new Date().toISOString().slice(0,7); 
+  g('sgNama').innerText = k.nama; g('sgId').value = k.id; g('sgBulan').value = new Date().toISOString().slice(0,7); 
   kalkulasiSlipGaji(); showM('modalSlipGaji');
 }
 function kalkulasiSlipGaji() {
@@ -1256,171 +1216,85 @@ function kalkulasiSlipGaji() {
   } else {
       var omsetHandle = 0;
       db.transaksi.filter(t => t.tgl.startsWith(bln) && t.status === 'Lunas' && t.handler === k.nama).forEach(t => { omsetHandle += t.total; });
-      var komisi = omsetHandle * (k.komisi / 100);
-      var total = k.gaji + komisi + k.bonus + k.lembur;
+      var komisi = omsetHandle * (k.komisi / 100); var total = k.gaji + komisi + k.bonus + k.lembur;
       curSlipData = { id: null, bulan: bln, idKar: k.id, nama: k.nama, gaji: k.gaji, komisi: komisi, bonus: k.bonus, lembur: k.lembur, total: total };
       g('sgOmset').innerText = formatRp(omsetHandle); g('sgGaji').innerText = formatRp(k.gaji); g('sgKomisi').innerText = formatRp(komisi) + ` (${k.komisi}%)`; g('sgBonus').innerText = formatRp(k.bonus); g('sgLembur').innerText = formatRp(k.lembur); g('sgTotal').innerText = formatRp(total);
       g('sgSavedStatus').classList.add('d-none'); g('sgLockInfo').classList.remove('d-none');
   }
 }
 
-// LOGIK JADWAL KARYAWAN (TAMPILAN KALENDER & LEGENDA DINAMIS)
 function renderJadwalLegend() {
   var html = '<div class="fw-bold text-muted me-2">Panduan Shift:</div>';
-  db.shift_kerja.forEach((s, i) => {
-      let c = getShiftColor(i);
-      html += `<div><span class="badge" style="background:${c.bg};color:${c.text}">${esc(s.kode)}</span> = ${esc(s.nama)} (${esc(s.jam)})</div>`;
-  });
+  db.shift_kerja.forEach((s, i) => { let c = getShiftColor(i); html += `<div><span class="badge" style="background:${c.bg};color:${c.text}">${esc(s.kode)}</span> = ${esc(s.nama)} (${esc(s.jam)})</div>`; });
   html += '<div class="text-muted ms-2">(Atau ketik manual jam kerja)</div>';
   if(g('jdLegend')) g('jdLegend').innerHTML = html;
 }
-
-function bukaJadwal() {
-  g('jdBulan').value = new Date().toISOString().slice(0,7);
-  renderJadwalLegend();
-  renderJadwalGrid(); 
-  showM('modalJadwal');
-}
+function bukaJadwal() { g('jdBulan').value = new Date().toISOString().slice(0,7); renderJadwalLegend(); renderJadwalGrid(); showM('modalJadwal'); }
 function colorJadwal(el) {
-  var v = el.value.toUpperCase().trim();
-  el.value = v; 
+  var v = el.value.toUpperCase().trim(); el.value = v; 
   var shiftIdx = db.shift_kerja.findIndex(s => s.kode.toUpperCase() === v);
-  if (shiftIdx > -1) {
-      let c = getShiftColor(shiftIdx);
-      el.style.backgroundColor = c.bg;
-      el.style.color = c.text;
-  } else {
-      el.style.backgroundColor = 'transparent';
-      el.style.color = 'inherit';
-  }
+  if (shiftIdx > -1) { let c = getShiftColor(shiftIdx); el.style.backgroundColor = c.bg; el.style.color = c.text; }
+  else { el.style.backgroundColor = 'transparent'; el.style.color = 'inherit'; }
 }
 function renderJadwalGrid() {
-  var bln = g('jdBulan').value;
-  var year = parseInt(bln.split('-')[0]), month = parseInt(bln.split('-')[1]);
-  var days = new Date(year, month, 0).getDate();
-  var j = db.jadwal.find(x => x.bulan === bln);
-  var jData = j ? JSON.parse(j.data) : {};
-
+  var bln = g('jdBulan').value, year = parseInt(bln.split('-')[0]), month = parseInt(bln.split('-')[1]);
+  var days = new Date(year, month, 0).getDate(), j = db.jadwal.find(x => x.bulan === bln), jData = j ? JSON.parse(j.data) : {};
   var dayNames = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
   var html = '<table class="table table-bordered table-sm text-center align-middle mb-0" style="font-size:0.75rem"><thead class="table-light"><tr><th style="min-width:140px;position:sticky;left:0;background:#f8f9fa;z-index:2" class="jd-th align-middle">Nama Karyawan</th>';
-  for(var i=1; i<=days; i++) {
-      let d = new Date(year, month-1, i).getDay();
-      let isWe = (d===0 || d===6);
-      html += `<th style="min-width:40px" class="jd-th ${isWe?'bg-danger text-white':''}">${i}<small class="${isWe?'text-white':'text-muted'}">${dayNames[d]}</small></th>`;
-  }
+  for(var i=1; i<=days; i++) { let d = new Date(year, month-1, i).getDay(); let isWe = (d===0 || d===6); html += `<th style="min-width:40px" class="jd-th ${isWe?'bg-danger text-white':''}">${i}<small class="${isWe?'text-white':'text-muted'}">${dayNames[d]}</small></th>`; }
   html += '</tr></thead><tbody>';
-
   var aktifKar = db.karyawan.filter(k=>k.status==='Aktif');
   if(aktifKar.length === 0) html += '<tr><td colspan="'+(days+1)+'">Belum ada karyawan aktif.</td></tr>';
-  
   aktifKar.forEach(k => {
       var karData = jData[k.id] || {};
       html += `<tr><td class="fw-bold jd-cell" style="position:sticky;left:0;background:#fff;text-align:left;z-index:1;box-shadow:2px 0 5px -2px rgba(0,0,0,0.1)">${esc(k.nama)}</td>`;
       for(var i=1; i<=days; i++) {
-          let d = new Date(year, month-1, i).getDay();
-          let isWe = (d===0 || d===6);
-          var val = karData[i] || '';
+          let d = new Date(year, month-1, i).getDay(); let isWe = (d===0 || d===6); var val = karData[i] || '';
           html += `<td class="jd-cell ${isWe?'bg-danger-subtle':''}"><input type="text" class="form-control text-center w-100 jd-input fw-bold" maxlength="5" data-kar="${k.id}" data-day="${i}" value="${esc(val)}" onkeyup="colorJadwal(this)" onchange="colorJadwal(this)"></td>`;
       }
       html += '</tr>';
   });
-  html += '</tbody></table>';
-  g('jdGrid').innerHTML = html;
-  
+  html += '</tbody></table>'; g('jdGrid').innerHTML = html;
   document.querySelectorAll('.jd-input').forEach(el => colorJadwal(el));
 }
-
 function simpanJadwal() {
-  var bln = g('jdBulan').value; if(!bln) return;
-  var jData = {};
-  document.querySelectorAll('.jd-input').forEach(inp => {
-      var k = inp.getAttribute('data-kar');
-      var d = inp.getAttribute('data-day');
-      var v = inp.value.toUpperCase().trim();
-      if(v) { if(!jData[k]) jData[k] = {}; jData[k][d] = v; }
-  });
-  var jsonStr = JSON.stringify(jData);
-  var j = db.jadwal.find(x => x.bulan === bln);
-  if(j) {
-      j.data = jsonStr; addToQueue('Jadwal', 'UPDATE', j.id, [j.id, bln, jsonStr]);
-  } else {
-      var id = genId('JD'); db.jadwal.push({id: id, bulan: bln, data: jsonStr});
-      addToQueue('Jadwal', 'INSERT', null, [id, bln, jsonStr]);
-  }
+  var bln = g('jdBulan').value; if(!bln) return; var jData = {};
+  document.querySelectorAll('.jd-input').forEach(inp => { var k = inp.getAttribute('data-kar'), d = inp.getAttribute('data-day'), v = inp.value.toUpperCase().trim(); if(v) { if(!jData[k]) jData[k] = {}; jData[k][d] = v; } });
+  var jsonStr = JSON.stringify(jData), j = db.jadwal.find(x => x.bulan === bln);
+  if(j) { j.data = jsonStr; addToQueue('Jadwal', 'UPDATE', j.id, [j.id, bln, jsonStr]); }
+  else { var id = genId('JD'); db.jadwal.push({id: id, bulan: bln, data: jsonStr}); addToQueue('Jadwal', 'INSERT', null, [id, bln, jsonStr]); }
   toast('Jadwal Shift Disimpan!');
 }
-
 function cetakJadwalPDF() {
   var bln = g('jdBulan').value; if(!bln) return;
-  var year = parseInt(bln.split('-')[0]), month = parseInt(bln.split('-')[1]);
-  var days = new Date(year, month, 0).getDate();
-  
+  var year = parseInt(bln.split('-')[0]), month = parseInt(bln.split('-')[1]), days = new Date(year, month, 0).getDate();
   const doc = new jsPDF('landscape', 'mm', 'a4'); var y = 15;
-  
   doc.setFontSize(16); doc.setFont("helvetica", "bold"); doc.text(TOKO.nama, 148, y, {align: "center"}); y+=6;
   doc.setFontSize(12); doc.setFont("helvetica", "normal"); doc.text("JADWAL & SHIFT KERJA TIM: " + bln, 148, y, {align: "center"}); y+=10;
-  
-  var j = db.jadwal.find(x => x.bulan === bln);
-  var jData = j ? JSON.parse(j.data) : {};
-  
-  var dayNames = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
-  var head = ['Nama Karyawan']; 
-  for(let i=1; i<=days; i++) {
-      let d = new Date(year, month-1, i).getDay();
-      head.push(i + '\n' + dayNames[d]);
-  }
-  
+  var j = db.jadwal.find(x => x.bulan === bln), jData = j ? JSON.parse(j.data) : {};
+  var dayNames = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'], head = ['Nama Karyawan']; 
+  for(let i=1; i<=days; i++) { let d = new Date(year, month-1, i).getDay(); head.push(i + '\n' + dayNames[d]); }
   var body = [];
-  db.karyawan.filter(k=>k.status==='Aktif').forEach(k => {
-      var row = [k.nama]; var karData = jData[k.id] || {};
-      for(let i=1; i<=days; i++) row.push(karData[i] || '-');
-      body.push(row);
-  });
-  
+  db.karyawan.filter(k=>k.status==='Aktif').forEach(k => { var row = [k.nama]; var karData = jData[k.id] || {}; for(let i=1; i<=days; i++) row.push(karData[i] || '-'); body.push(row); });
   doc.autoTable({
       startY: y, head: [head], body: body, theme: 'grid',
       styles: { fontSize: 7, cellPadding: 2, halign: 'center', valign: 'middle', textColor: [0,0,0], lineColor: [200,200,200] },
       headStyles: { fillColor: [47, 27, 17], textColor: [255, 255, 255], minCellHeight: 10, halign: 'center', valign: 'middle' },
       columnStyles: { 0: { halign: 'left', minCellWidth: 25, fontStyle: 'bold', fillColor: [248,249,250] } },
       didParseCell: function(data) {
-          if (data.section === 'head' && data.column.index > 0) {
-              var d = new Date(year, month-1, data.column.index).getDay();
-              if(d===0 || d===6) { 
-                 data.cell.styles.fillColor = [220, 53, 69];
-                 data.cell.styles.textColor = [255, 255, 255];
-              } 
-          }
+          if (data.section === 'head' && data.column.index > 0) { var d = new Date(year, month-1, data.column.index).getDay(); if(d===0 || d===6) { data.cell.styles.fillColor = [220, 53, 69]; data.cell.styles.textColor = [255, 255, 255]; } }
           if(data.section === 'body' && data.column.index > 0) {
-              var v = data.cell.raw;
-              var d = new Date(year, month-1, data.column.index).getDay();
+              var v = data.cell.raw, d = new Date(year, month-1, data.column.index).getDay();
               if(d===0 || d===6) data.cell.styles.fillColor = [255, 240, 240];
-              
               var shiftIdx = db.shift_kerja.findIndex(s => s.kode.toUpperCase() === v);
-              if (shiftIdx > -1) {
-                  let c = getShiftColor(shiftIdx);
-                  data.cell.styles.textColor = hexToRgb(c.text);
-                  data.cell.styles.fontStyle = 'bold';
-              }
+              if (shiftIdx > -1) { let c = getShiftColor(shiftIdx); data.cell.styles.textColor = hexToRgb(c.text); data.cell.styles.fontStyle = 'bold'; }
           }
       }
   });
-  
   y = doc.lastAutoTable.finalY + 10;
-  
-  doc.setFontSize(8);
-  doc.setFont("helvetica", "bold");
-  doc.text("KETERANGAN SHIFT & JAM KERJA:", 14, y);
-  doc.setFont("helvetica", "normal");
-  
-  var legendArr = [];
-  db.shift_kerja.forEach(s => {
-      legendArr.push(`${s.kode} : ${s.nama} (${s.jam})`);
-  });
-  
-  var legendStr = legendArr.join("    |    ");
-  var splitLegend = doc.splitTextToSize(legendStr, 270);
-  doc.text(splitLegend, 14, y + 6);
-  
+  doc.setFontSize(8); doc.setFont("helvetica", "bold"); doc.text("KETERANGAN SHIFT & JAM KERJA:", 14, y); doc.setFont("helvetica", "normal");
+  var legendArr = []; db.shift_kerja.forEach(s => legendArr.push(`${s.kode} : ${s.nama} (${s.jam})`));
+  doc.text(doc.splitTextToSize(legendArr.join("    |    "), 270), 14, y + 6);
   doc.save('Jadwal_Karyawan_'+bln+'.pdf');
 }
 
@@ -1446,76 +1320,48 @@ function renderSettings() {
 }
 function tambahPengaturan() {
   if (curSettingKey === 'shift_kerja') {
-    var kd = g('setKodeShift').value.trim().toUpperCase();
-    var nm = g('setNamaShift').value.trim();
-    var jm = g('setJamShift').value.trim();
+    var kd = g('setKodeShift').value.trim().toUpperCase(), nm = g('setNamaShift').value.trim(), jm = g('setJamShift').value.trim();
     if(!kd || !nm) return alert('Kode dan Nama wajib diisi!');
     if(db.shift_kerja.find(s=>s.kode===kd)) return alert('Kode shift sudah ada!');
     db.shift_kerja.push({kode: kd, nama: nm, jam: jm});
     g('setKodeShift').value=''; g('setNamaShift').value=''; g('setJamShift').value='';
-    simpanPengaturanSync(); renderSettings(); renderJadwalLegend();
-    return;
+    simpanPengaturanSync(); renderSettings(); renderJadwalLegend(); return;
   }
-
   var v = g('setBaru').value.trim(); if(!v) return;
-  if (curSettingKey === 'kategori_produk') {
-    if(db.kategori.includes(v)) return alert('Sudah ada!'); db.kategori.push(v);
-  } else if (curSettingKey === 'metode_bayar') {
-    if(db.metode_bayar.includes(v)) return alert('Sudah ada!'); db.metode_bayar.push(v);
-  } else {
-    var d = parseFloat(g('setDiskon').value) || 0;
-    if(db.level.find(l=>l.nama===v)) return alert('Sudah ada!'); db.level.push({nama: v, diskon: d});
-  }
+  if (curSettingKey === 'kategori_produk') { if(db.kategori.includes(v)) return alert('Sudah ada!'); db.kategori.push(v); }
+  else if (curSettingKey === 'metode_bayar') { if(db.metode_bayar.includes(v)) return alert('Sudah ada!'); db.metode_bayar.push(v); }
+  else { var d = parseFloat(g('setDiskon').value) || 0; if(db.level.find(l=>l.nama===v)) return alert('Sudah ada!'); db.level.push({nama: v, diskon: d}); }
   g('setBaru').value=''; g('setDiskon').value='';
   simpanPengaturanSync(); renderSettings(); updateDropdowns(); renderSaldoKasUI();
 }
 function hapusPengaturan(idx) {
-  var arr = curSettingKey === 'kategori_produk' ? db.kategori : 
-           (curSettingKey === 'metode_bayar' ? db.metode_bayar : 
-           (curSettingKey === 'shift_kerja' ? db.shift_kerja : db.level));
-  arr.splice(idx,1);
-  simpanPengaturanSync(); renderSettings(); updateDropdowns(); renderSaldoKasUI();
+  var arr = curSettingKey === 'kategori_produk' ? db.kategori : (curSettingKey === 'metode_bayar' ? db.metode_bayar : (curSettingKey === 'shift_kerja' ? db.shift_kerja : db.level));
+  arr.splice(idx,1); simpanPengaturanSync(); renderSettings(); updateDropdowns(); renderSaldoKasUI();
   if(curSettingKey === 'shift_kerja') renderJadwalLegend();
 }
 function simpanPengaturanSync() {
-  var arr = curSettingKey === 'kategori_produk' ? db.kategori : 
-           (curSettingKey === 'metode_bayar' ? db.metode_bayar : 
-           (curSettingKey === 'shift_kerja' ? db.shift_kerja : db.level));
-  addToQueue('Pengaturan', 'UPDATE', curSettingKey, [curSettingKey, JSON.stringify(arr)]); 
-  setTimeout(processSync, 200); 
+  var arr = curSettingKey === 'kategori_produk' ? db.kategori : (curSettingKey === 'metode_bayar' ? db.metode_bayar : (curSettingKey === 'shift_kerja' ? db.shift_kerja : db.level));
+  addToQueue('Pengaturan', 'UPDATE', curSettingKey, [curSettingKey, JSON.stringify(arr)]); setTimeout(processSync, 200);
 }
 
 // --- AKUNTING, TUTUP BUKU & ANALISIS PRODUK ---
 function gantiJenisJurnal() { var j = g('jJenisKas').value, o = g('jAkunLawan'); if (j === 'Pengeluaran') o.innerHTML = '<option>Beban Operasional</option><option>Pembelian Stok</option><option>Prive</option>'; else if (j === 'Pemasukan') o.innerHTML = '<option>Pendapatan Lain</option>'; else o.innerHTML = '<option>Modal Awal</option><option>Tambahan Modal</option>'; }
 function simpanJurnalManual(e) {
   e.preventDefault(); var idEdit=g('jIdValue').value, tgl=g('jTgl').value, jenis=g('jJenisKas').value, akun=g('jAkunLawan').value, ket=g('jKet').value, nom=parseInt(g('jNominal').value,10); if(nom<=0)return;
-  var mtd = g('jMetodeKas').value;
-  var namaKas = 'Kas - ' + mtd;
-  var deb = jenis==='Pengeluaran'?akun:namaKas, kre = jenis==='Pengeluaran'?namaKas:akun;
-  
-  if (idEdit) {
-    var ix=db.akuntansi.findIndex(a=>a.id===idEdit); if(ix>-1){ db.akuntansi[ix]={id:idEdit, tgl:tgl, tipe:'Manual', ket:ket, debit:deb, kredit:kre, nominal:nom, status:'Aktif'}; addToQueue('Akuntansi','UPDATE',idEdit,[idEdit,tgl,'Manual',ket,deb,kre,nom,'Aktif']); }
-  } else {
-    var idJr=genId('JM'); db.akuntansi.push({id:idJr, tgl:tgl, tipe:'Manual', ket:ket, debit:deb, kredit:kre, nominal:nom, status:'Aktif'}); addToQueue('Akuntansi','INSERT',null,[idJr,tgl,'Manual',ket,deb,kre,nom,'Aktif']);
-  }
+  var namaKas = 'Kas - ' + g('jMetodeKas').value, deb = jenis==='Pengeluaran'?akun:namaKas, kre = jenis==='Pengeluaran'?namaKas:akun;
+  if (idEdit) { var ix=db.akuntansi.findIndex(a=>a.id===idEdit); if(ix>-1){ db.akuntansi[ix]={id:idEdit, tgl:tgl, tipe:'Manual', ket:ket, debit:deb, kredit:kre, nominal:nom, status:'Aktif'}; addToQueue('Akuntansi','UPDATE',idEdit,[idEdit,tgl,'Manual',ket,deb,kre,nom,'Aktif']); } }
+  else { var idJr=genId('JM'); db.akuntansi.push({id:idJr, tgl:tgl, tipe:'Manual', ket:ket, debit:deb, kredit:kre, nominal:nom, status:'Aktif'}); addToQueue('Akuntansi','INSERT',null,[idJr,tgl,'Manual',ket,deb,kre,nom,'Aktif']); }
   batalEditJurnal(); renderAll(); toast('Jurnal dicatat');
 }
 function editJurnal(id) {
   var a = db.akuntansi.find(x=>x.id===id); if(!a || a.status.startsWith('Closed_')) return alert('Tidak bisa edit jurnal Tutup Buku / Terkunci.');
   g('jIdValue').value=a.id; g('jTgl').value=a.tgl.split('T')[0]; g('jKet').value=a.ket; g('jNominal').value=a.nominal;
-  if(a.debit.startsWith('Kas - ')){ 
-      g('jJenisKas').value=a.kredit.includes('Modal')?'Modal':'Pemasukan'; gantiJenisJurnal(); 
-      g('jAkunLawan').value=a.kredit; g('jMetodeKas').value = a.debit.replace('Kas - ','');
-  }
-  else { 
-      g('jJenisKas').value='Pengeluaran'; gantiJenisJurnal(); 
-      g('jAkunLawan').value=a.debit; g('jMetodeKas').value = a.kredit.replace('Kas - ','');
-  }
+  if(a.debit.startsWith('Kas - ')){ g('jJenisKas').value=a.kredit.includes('Modal')?'Modal':'Pemasukan'; gantiJenisJurnal(); g('jAkunLawan').value=a.kredit; g('jMetodeKas').value = a.debit.replace('Kas - ',''); }
+  else { g('jJenisKas').value='Pengeluaran'; gantiJenisJurnal(); g('jAkunLawan').value=a.debit; g('jMetodeKas').value = a.kredit.replace('Kas - ',''); }
   g('btnSimpanJ').innerText='Update'; g('btnBatalJ').style.display='block'; g('jTgl').scrollIntoView();
 }
 function batalEditJurnal() { g('formJurnal').reset(); g('jIdValue').value=''; g('btnSimpanJ').innerText='Catat'; g('btnBatalJ').style.display='none'; gantiJenisJurnal(); }
 function hapusJurnal(id) { var a = db.akuntansi.find(x=>x.id===id); if(a && a.status.startsWith('Closed_')) return alert('Terkunci!'); if(confirm('Hapus jurnal manual ini?')) { db.akuntansi=db.akuntansi.filter(x=>x.id!==id); addToQueue('Akuntansi','DELETE',id,null); renderAll(); } }
-
 function lihatDetailTx(id) { var t=findTx(id); if(t) { bukaRiwayatPOS(); g('searchRiwayat').value=id; filterTabel('searchRiwayat','tabelRiwayatPOS'); } }
 function formatKetLedger(ket) { return esc(ket).replace(/\[(TX[A-Z0-9]+)\]/g, '<span class="tx-link" onclick="lihatDetailTx(\'$1\')">[$1]</span>'); }
 
@@ -1523,10 +1369,7 @@ function renderLaporanAkuntansi() {
   var pd=0, bb=0, md=0; 
   g('tabelJurnal').innerHTML = db.akuntansi.slice().reverse().map(a => {
     var isInc = a.kredit.includes('Pendapatan'), isExp = a.debit.includes('Beban')||a.debit.includes('Pembelian'), isMod = a.kredit.includes('Modal')||a.debit.includes('Modal')||a.debit.includes('Prive');
-    if(a.status === 'Aktif') { 
-      if(isInc) pd+=a.nominal; if(a.debit.includes('Pendapatan')) pd-=a.nominal;
-      if(isExp) bb+=a.nominal;
-    }
+    if(a.status === 'Aktif') { if(isInc) pd+=a.nominal; if(a.debit.includes('Pendapatan')) pd-=a.nominal; if(isExp) bb+=a.nominal; }
     if(isMod) md+=(a.kredit.includes('Modal')?a.nominal:-a.nominal);
     var act = (a.tipe==='Manual' && a.status==='Aktif') ? `<button class="btn btn-sm btn-link p-0 text-primary" ${oc('editJurnal',a.id)}><i class="fa-solid fa-pen"></i></button><button class="btn btn-sm btn-link p-0 text-danger ms-2" ${oc('hapusJurnal',a.id)}><i class="fa-solid fa-trash"></i></button>` : `<i class="fa-solid fa-lock text-muted" style="font-size:0.7rem"></i>`;
     return `<tr class="${a.status!=='Aktif'?'table-light text-muted':''}"><td><small>${new Date(a.tgl).toLocaleDateString('id-ID')}</small></td><td>${formatKetLedger(a.ket)}</td><td><small>${esc(a.debit)}</small></td><td><small>${esc(a.kredit)}</small></td><td class="text-end fw-bold">${formatRp(a.nominal)}</td><td class="text-center">${act}</td></tr>`; 
@@ -1534,13 +1377,9 @@ function renderLaporanAkuntansi() {
   g('dashPendapatan').innerText=formatRp(pd); g('dashBeban').innerText=formatRp(bb); g('dashModal').innerText=formatRp(md); g('dashLaba').innerText=formatRp(pd-bb);
 }
 
-function bukaLapHarian() {
-  g('lhTgl').value = new Date().toISOString().split('T')[0];
-  kalkulasiLapHarian(); showM('modalLapHarian');
-}
+function bukaLapHarian() { g('lhTgl').value = new Date().toISOString().split('T')[0]; kalkulasiLapHarian(); showM('modalLapHarian'); }
 function kalkulasiLapHarian() {
-  var tgl = g('lhTgl').value;
-  var pd = 0, bb = 0, html = '';
+  var tgl = g('lhTgl').value, pd = 0, bb = 0, html = '';
   db.akuntansi.filter(a => a.tgl.startsWith(tgl) && (a.status === 'Aktif' || a.status.startsWith('Closed_'))).forEach(a => {
       var isInc = a.kredit.includes('Pendapatan'), isRev = a.debit.includes('Pendapatan'), isExp = a.debit.includes('Beban') || a.debit.includes('Pembelian');
       if(isInc) pd += a.nominal; if(isRev) pd -= a.nominal; if(isExp) bb += a.nominal;
@@ -1553,110 +1392,64 @@ function kalkulasiLapHarian() {
 function tutupBukuUI() {
   var pd=0, bb=0;
   db.akuntansi.filter(a=>a.status==='Aktif').forEach(a=>{ if(a.kredit.includes('Pendapatan'))pd+=a.nominal; if(a.debit.includes('Pendapatan'))pd-=a.nominal; if(a.debit.includes('Beban')||a.debit.includes('Pembelian'))bb+=a.nominal; });
-  g('tbPendapatan').innerText = formatRp(pd); 
-  g('tbBeban').innerText = formatRp(bb); 
-  
-  var currMonth = new Date().toISOString().slice(0,7);
-  window.tbBulanTemp = currMonth;
-  
-  var existingSlips = db.penggajian.filter(p => p.bulan === currMonth);
-  var listGajiTemp = [];
-  var totalGajiSemua = 0;
-  var htmlGaji = '';
-
+  g('tbPendapatan').innerText = formatRp(pd); g('tbBeban').innerText = formatRp(bb); 
+  var currMonth = new Date().toISOString().slice(0,7); window.tbBulanTemp = currMonth;
+  var existingSlips = db.penggajian.filter(p => p.bulan === currMonth), listGajiTemp = [], totalGajiSemua = 0, htmlGaji = '';
   if(existingSlips.length > 0) {
-      existingSlips.forEach(s => {
-          totalGajiSemua += s.total;
-          htmlGaji += `<div class="d-flex justify-content-between small border-bottom border-light pb-1 mb-1"><span>${s.nama}</span><span class="fw-bold">${formatRp(s.total)}</span></div>`;
-      });
+      existingSlips.forEach(s => { totalGajiSemua += s.total; htmlGaji += `<div class="d-flex justify-content-between small border-bottom border-light pb-1 mb-1"><span>${s.nama}</span><span class="fw-bold">${formatRp(s.total)}</span></div>`; });
       window.tbSlipsToInsert = null; 
   } else {
       db.karyawan.filter(k=>k.status==='Aktif').forEach(k => {
           var omsetHandle = 0;
           db.transaksi.filter(t => t.tgl.startsWith(currMonth) && t.status === 'Lunas' && t.handler === k.nama).forEach(t => { omsetHandle += t.total; });
-          var kom = omsetHandle * (k.komisi / 100);
-          var tot = k.gaji + kom + k.bonus + k.lembur;
-          totalGajiSemua += tot;
-          listGajiTemp.push({ idKar: k.id, nama: k.nama, gaji: k.gaji, komisi: kom, bonus: k.bonus, lembur: k.lembur, total: tot });
+          var kom = omsetHandle * (k.komisi / 100), tot = k.gaji + kom + k.bonus + k.lembur;
+          totalGajiSemua += tot; listGajiTemp.push({ idKar: k.id, nama: k.nama, gaji: k.gaji, komisi: kom, bonus: k.bonus, lembur: k.lembur, total: tot });
           htmlGaji += `<div class="d-flex justify-content-between small border-bottom border-light pb-1 mb-1 text-muted"><span>${k.nama}</span><span class="fw-bold text-dark">${formatRp(tot)}</span></div>`;
       });
       window.tbSlipsToInsert = listGajiTemp;
   }
-
   g('tbListGaji').innerHTML = htmlGaji || '<div class="small text-muted text-center py-2">Tidak ada data gaji.</div>';
-  g('tbBebanGaji').value = totalGajiSemua;
-
-  g('tbPotongan').value = 0; hitungLabaBersihTB(); showM('modalTutupBuku');
+  g('tbBebanGaji').value = totalGajiSemua; g('tbPotongan').value = 0; hitungLabaBersihTB(); showM('modalTutupBuku');
 }
-
 function hitungLabaBersihTB() {
   var pd = parseRp(g('tbPendapatan').innerText), bb = parseRp(g('tbBeban').innerText), bbGaji = parseInt(g('tbBebanGaji').value) || 0;
   var labaKotor = pd - bb; g('tbLaba').innerText = formatRp(labaKotor);
-  var pot = parseInt(g('tbPotongan').value)||0, labaBersih = labaKotor - bbGaji - pot;
-  g('tbLabaBersih').innerText = formatRp(labaBersih);
+  var pot = parseInt(g('tbPotongan').value)||0; g('tbLabaBersih').innerText = formatRp(labaKotor - bbGaji - pot);
 }
-
 function prosesTutupBuku() {
   var pd = parseRp(g('tbPendapatan').innerText), bb = parseRp(g('tbBeban').innerText), bbGaji = parseInt(g('tbBebanGaji').value) || 0, pot = parseInt(g('tbPotongan').value)||0;
   var labaKotor = pd - bb, labaBersih = labaKotor - bbGaji - pot;
-  
   if(labaKotor === 0 && pot === 0 && bbGaji === 0) return alert('Tidak ada mutasi aktif untuk ditutup.');
-  
-  var tgl = new Date().toISOString(), batchId = 'Closed_' + Date.now();
-  var namaKasTutupBuku = 'Kas - ' + g('tbMetodeKas').value;
-  
-  var lastTb = db.akuntansi.slice().reverse().find(a => a.tipe === 'Tutup Buku');
-  var lastDate = lastTb ? new Date(lastTb.tgl) : new Date(0);
+  var tgl = new Date().toISOString(), batchId = 'Closed_' + Date.now(), namaKasTutupBuku = 'Kas - ' + g('tbMetodeKas').value;
+  var lastTb = db.akuntansi.slice().reverse().find(a => a.tipe === 'Tutup Buku'), lastDate = lastTb ? new Date(lastTb.tgl) : new Date(0);
   var txInPeriod = db.transaksi.filter(t => t.status === 'Lunas' && new Date(t.tgl) > lastDate);
   var productMap = {}, totalQty = 0, totalOmset = 0;
   txInPeriod.forEach(t => {
-      var items = parseItems(t.detail);
-      items.forEach(it => {
+      parseItems(t.detail).forEach(it => {
           if(!productMap[it.n]) productMap[it.n] = { nama: it.n, qty: 0, omset: 0 };
           productMap[it.n].qty += it.q; totalQty += it.q;
           var dbP = db.produk.find(x => x.nama === it.n);
-          var hrg = dbP ? dbP.harga : 0;
-          productMap[it.n].omset += (it.q * hrg); totalOmset += (it.q * hrg);
+          var hrg = it.harga > 0 ? it.harga : (dbP ? dbP.harga : 0);
+          var sub = it.sub > 0 ? it.sub : (it.q * hrg);
+          productMap[it.n].omset += sub; totalOmset += sub;
       });
   });
-  var prodArr = Object.values(productMap).sort((a,b) => b.qty - a.qty);
-  var jsonProd = JSON.stringify(prodArr);
+  var jsonProd = JSON.stringify(Object.values(productMap).sort((a,b) => b.qty - a.qty));
   db.analisis.push({id: batchId, tgl: tgl, totalQty: totalQty, omset: totalOmset, data: jsonProd});
   addToQueue('Analisis', 'INSERT', null, [batchId, tgl, totalQty, totalOmset, jsonProd]);
-
   db.akuntansi.forEach(a => { if(a.status === 'Aktif'){ a.status = batchId; addToQueue('Akuntansi','UPDATE',a.id,[a.id,a.tgl,a.tipe,a.ket,a.debit,a.kredit,a.nominal,batchId]); } });
-  
   if(window.tbSlipsToInsert && window.tbSlipsToInsert.length > 0) {
-      window.tbSlipsToInsert.forEach(g => {
-          var idGj = genId('GJ');
-          var slip = { id: idGj, bulan: window.tbBulanTemp, tglSimpan: tgl, idKar: g.idKar, nama: g.nama, gaji: g.gaji, komisi: g.komisi, bonus: g.bonus, lembur: g.lembur, total: g.total };
-          db.penggajian.push(slip);
-          addToQueue('Penggajian', 'INSERT', null, [idGj, window.tbBulanTemp, tgl, g.idKar, g.nama, g.gaji, g.komisi, g.bonus, g.lembur, g.total]);
-      });
+      window.tbSlipsToInsert.forEach(g => { var idGj = genId('GJ'); db.penggajian.push({ id: idGj, bulan: window.tbBulanTemp, tglSimpan: tgl, idKar: g.idKar, nama: g.nama, gaji: g.gaji, komisi: g.komisi, bonus: g.bonus, lembur: g.lembur, total: g.total }); addToQueue('Penggajian', 'INSERT', null, [idGj, window.tbBulanTemp, tgl, g.idKar, g.nama, g.gaji, g.komisi, g.bonus, g.lembur, g.total]); });
   }
-
-  if (bbGaji > 0) {
-    let idGj = genId('TB'); db.akuntansi.push({id:idGj, tgl:tgl, tipe:'Tutup Buku', ket:'Penyesuaian Beban Gaji Karyawan', debit:'Beban Operasional', kredit:namaKasTutupBuku, nominal:bbGaji, status:batchId});
-    addToQueue('Akuntansi','INSERT',null,[idGj,tgl,'Tutup Buku','Penyesuaian Beban Gaji Karyawan','Beban Operasional',namaKasTutupBuku,bbGaji,batchId]);
-  }
-  if (pot > 0) {
-    let idPot = genId('TB'); db.akuntansi.push({id:idPot, tgl:tgl, tipe:'Tutup Buku', ket:'Potongan Laba (Pajak, dll)', debit:'Beban Lain-lain', kredit:namaKasTutupBuku, nominal:pot, status:batchId});
-    addToQueue('Akuntansi','INSERT',null,[idPot,tgl,'Tutup Buku','Potongan Laba (Pajak, dll)','Beban Lain-lain',namaKasTutupBuku,pot,batchId]);
-  }
-  if (labaBersih !== 0) {
-    let idJr = genId('TB'), deb=labaBersih>0?'Ikhtisar Laba Rugi':'Modal (Laba Ditahan)', kre=labaBersih>0?'Modal (Laba Ditahan)':'Ikhtisar Laba Rugi', nom=Math.abs(labaBersih);
-    db.akuntansi.push({id:idJr, tgl:tgl, tipe:'Tutup Buku', ket:'Laba Ditahan ['+batchId+']', debit:deb, kredit:kre, nominal:nom, status:batchId});
-    addToQueue('Akuntansi','INSERT',null,[idJr,tgl,'Tutup Buku','Laba Ditahan ['+batchId+']',deb,kre,nom,batchId]);
-  }
+  if (bbGaji > 0) { let idGj = genId('TB'); db.akuntansi.push({id:idGj, tgl:tgl, tipe:'Tutup Buku', ket:'Penyesuaian Beban Gaji Karyawan', debit:'Beban Operasional', kredit:namaKasTutupBuku, nominal:bbGaji, status:batchId}); addToQueue('Akuntansi','INSERT',null,[idGj,tgl,'Tutup Buku','Penyesuaian Beban Gaji Karyawan','Beban Operasional',namaKasTutupBuku,bbGaji,batchId]); }
+  if (pot > 0) { let idPot = genId('TB'); db.akuntansi.push({id:idPot, tgl:tgl, tipe:'Tutup Buku', ket:'Potongan Laba (Pajak, dll)', debit:'Beban Lain-lain', kredit:namaKasTutupBuku, nominal:pot, status:batchId}); addToQueue('Akuntansi','INSERT',null,[idPot,tgl,'Tutup Buku','Potongan Laba (Pajak, dll)','Beban Lain-lain',namaKasTutupBuku,pot,batchId]); }
+  if (labaBersih !== 0) { let idJr = genId('TB'), deb=labaBersih>0?'Ikhtisar Laba Rugi':'Modal (Laba Ditahan)', kre=labaBersih>0?'Modal (Laba Ditahan)':'Ikhtisar Laba Rugi', nom=Math.abs(labaBersih); db.akuntansi.push({id:idJr, tgl:tgl, tipe:'Tutup Buku', ket:'Laba Ditahan ['+batchId+']', debit:deb, kredit:kre, nominal:nom, status:batchId}); addToQueue('Akuntansi','INSERT',null,[idJr,tgl,'Tutup Buku','Laba Ditahan ['+batchId+']',deb,kre,nom,batchId]); }
   hideM('modalTutupBuku'); renderAll(); toast('Tutup Buku & Analisis Selesai');
 }
-
 function bukaRiwayatTutupBuku() {
-   var tb = db.akuntansi.filter(a => a.tipe === 'Tutup Buku' && a.status.startsWith('Closed_')).reverse();
-   var batches = {}; tb.forEach(a => { if(!batches[a.status]) batches[a.status] = []; batches[a.status].push(a); });
-   g('listRiwayatTB').innerHTML = Object.keys(batches).map(k => {
-      return `<div class="tint p-3 mb-2 d-flex justify-content-between align-items-center"><div><div class="fw-bold">Batch: ${new Date(parseInt(k.split('_')[1])).toLocaleString('id-ID')}</div><div class="small text-muted">${batches[k].length} Jurnal Penyesuaian</div></div><button class="btn btn-sm btn-outline-danger" onclick="undoTutupBuku('${k}')">Undo (Buka)</button></div>`;
-   }).join('') || '<p class="text-center text-muted">Belum ada riwayat tutup buku.</p>';
+   var tb = db.akuntansi.filter(a => a.tipe === 'Tutup Buku' && a.status.startsWith('Closed_')).reverse(), batches = {};
+   tb.forEach(a => { if(!batches[a.status]) batches[a.status] = []; batches[a.status].push(a); });
+   g('listRiwayatTB').innerHTML = Object.keys(batches).map(k => `<div class="tint p-3 mb-2 d-flex justify-content-between align-items-center"><div><div class="fw-bold">Batch: ${new Date(parseInt(k.split('_')[1])).toLocaleString('id-ID')}</div><div class="small text-muted">${batches[k].length} Jurnal Penyesuaian</div></div><button class="btn btn-sm btn-outline-danger" onclick="undoTutupBuku('${k}')">Undo (Buka)</button></div>`).join('') || '<p class="text-center text-muted">Belum ada riwayat tutup buku.</p>';
    showM('modalRiwayatTB');
 }
 function undoTutupBuku(batchId) {
@@ -1665,149 +1458,101 @@ function undoTutupBuku(batchId) {
   db.akuntansi = db.akuntansi.filter(a => { if (a.tipe === 'Tutup Buku' && a.status === batchId) { toDel.push(a); return false; } return true; });
   toDel.forEach(a => addToQueue('Akuntansi', 'DELETE', a.id, null));
   db.akuntansi.forEach(a => { if (a.status === batchId) { a.status = 'Aktif'; addToQueue('Akuntansi', 'UPDATE', a.id, [a.id, a.tgl, a.tipe, a.ket, a.debit, a.kredit, a.nominal, 'Aktif']); } });
-  
   var tbTx = toDel.find(a => a.ket.includes('Penyesuaian Beban Gaji Karyawan'));
-  if (tbTx) {
-      var tbBulan = tbTx.tgl.slice(0,7);
-      var slipsToDelete = db.penggajian.filter(p => p.bulan === tbBulan);
-      slipsToDelete.forEach(s => addToQueue('Penggajian', 'DELETE', s.id, null));
-      db.penggajian = db.penggajian.filter(p => p.bulan !== tbBulan);
-  }
-
+  if (tbTx) { var tbBulan = tbTx.tgl.slice(0,7); db.penggajian.filter(p => p.bulan === tbBulan).forEach(s => addToQueue('Penggajian', 'DELETE', s.id, null)); db.penggajian = db.penggajian.filter(p => p.bulan !== tbBulan); }
   db.analisis = db.analisis.filter(a => { if(a.id === batchId) { addToQueue('Analisis', 'DELETE', batchId, null); return false; } return true; });
   hideM('modalRiwayatTB'); renderAll(); toast('Tutup Buku Dibatalkan');
 }
-
 function bukaAnalisisProduk() {
   if(db.analisis.length === 0) return alert("Belum ada data analisis. Silakan lakukan Tutup Buku terlebih dahulu.");
-  var opt = db.analisis.slice().reverse().map(a => `<option value="${a.id}">Tutup Buku: ${new Date(a.tgl).toLocaleString('id-ID')}</option>`).join('');
-  g('anBatch').innerHTML = opt;
+  g('anBatch').innerHTML = db.analisis.slice().reverse().map(a => `<option value="${a.id}">Tutup Buku: ${new Date(a.tgl).toLocaleString('id-ID')}</option>`).join('');
   renderAnalisis(); showM('modalAnalisisProduk');
 }
 function renderAnalisis() {
-  var bId = g('anBatch').value;
-  var an = db.analisis.find(a => a.id === bId); if(!an) return;
-  g('anTotalQty').innerText = an.totalQty;
-  g('anTotalOmset').innerText = formatRp(an.omset);
-  
+  var an = db.analisis.find(a => a.id === g('anBatch').value); if(!an) return;
+  g('anTotalQty').innerText = an.totalQty; g('anTotalOmset').innerText = formatRp(an.omset);
   var data = []; try { data = JSON.parse(an.data); } catch(e){}
   g('tabelAnalisis').innerHTML = data.map((d, i) => `<tr><td class="text-muted fw-bold">#${i+1}</td><td class="fw-bold">${esc(d.nama)}</td><td class="text-center"><span class="badge bg-primary rounded-pill">${d.qty}</span></td><td class="text-end fw-bold text-success">${formatRp(d.omset)}</td></tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted">Tidak ada produk terjual di periode ini</td></tr>';
 }
 
-// --- PDF REPORTS (jsPDF) ---
+// --- PDF REPORTS ---
 window.jsPDF = window.jspdf.jsPDF;
-
 function cetakLapHarianPDF() {
-  const doc = new jsPDF(); var y = 20;
-  var tgl = g('lhTgl').value;
+  const doc = new jsPDF(); var y = 20, tgl = g('lhTgl').value;
   doc.setFontSize(18); doc.setFont("helvetica", "bold"); doc.text(TOKO.nama, 105, y, {align: "center"}); y+=6;
   doc.setFontSize(10); doc.setFont("helvetica", "normal"); doc.text("LAPORAN HARIAN & KEUNTUNGAN KOTOR", 105, y, {align: "center"}); y+=6;
   doc.text("Tanggal: " + new Date(tgl).toLocaleDateString('id-ID'), 105, y, {align: "center"}); y+=15;
-  
   var pd=0, bb=0, dataTbl=[];
   db.akuntansi.filter(a => a.tgl.startsWith(tgl) && (a.status === 'Aktif' || a.status.startsWith('Closed_'))).forEach(a=>{
       var isInc = a.kredit.includes('Pendapatan'), isRev = a.debit.includes('Pendapatan'), isExp = a.debit.includes('Beban') || a.debit.includes('Pembelian');
-      if(isInc || isRev || isExp) {
-         dataTbl.push([formatKetLedger(a.ket).replace(/<[^>]*>?/gm, ''), (isInc||isRev?'Income':'Beban'), (isRev?'-':'')+formatRp(a.nominal)]);
-         if(isInc) pd += a.nominal; if(isRev) pd -= a.nominal; if(isExp) bb += a.nominal;
-      }
+      if(isInc || isRev || isExp) { dataTbl.push([formatKetLedger(a.ket).replace(/<[^>]*>?/gm, ''), (isInc||isRev?'Income':'Beban'), (isRev?'-':'')+formatRp(a.nominal)]); if(isInc) pd += a.nominal; if(isRev) pd -= a.nominal; if(isExp) bb += a.nominal; }
   });
-  
   doc.autoTable({ startY: y, head: [['Keterangan Jurnal', 'Tipe', 'Nominal']], body: dataTbl, theme: 'striped', headStyles: {fillColor: [119, 74, 46]} });
-  y = doc.lastAutoTable.finalY + 15;
-  doc.setFontSize(11);
-  doc.text("Total Pendapatan : " + formatRp(pd), 14, y); y+=7;
-  doc.text("Total Pengeluaran: " + formatRp(bb), 14, y); y+=10;
-  doc.setFont("helvetica", "bold"); doc.setFontSize(14);
-  doc.text("LABA KOTOR: " + formatRp(pd-bb), 14, y);
+  y = doc.lastAutoTable.finalY + 15; doc.setFontSize(11);
+  doc.text("Total Pendapatan : " + formatRp(pd), 14, y); y+=7; doc.text("Total Pengeluaran: " + formatRp(bb), 14, y); y+=10;
+  doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.text("LABA KOTOR: " + formatRp(pd-bb), 14, y);
   doc.save('Lap_Harian_'+tgl+'.pdf');
 }
-
 function cetakSlipGajiPDF() {
   if(!curSlipData) return alert("Pilih karyawan dan pastikan data sudah tampil");
   const doc = new jsPDF({ format: 'a5' }); var y = 20;
   doc.setFontSize(16); doc.setFont("helvetica", "bold"); doc.text(TOKO.nama, 74, y, {align: "center"}); y+=8;
   doc.setFontSize(10); doc.setFont("helvetica", "normal"); doc.text("SLIP GAJI KARYAWAN", 74, y, {align: "center"}); y+=15;
-  
   doc.setFont("helvetica", "bold"); doc.text("Bulan: " + curSlipData.bulan, 14, y); y+=6; doc.text("Nama Karyawan: " + curSlipData.nama, 14, y); y+=12;
-  
   doc.setFont("helvetica", "normal");
-  var dataTbl = [ ["Gaji Pokok", formatRp(curSlipData.gaji)], ["Komisi Layanan", formatRp(curSlipData.komisi)], ["Bonus Lain-lain", formatRp(curSlipData.bonus)], ["Lembur", formatRp(curSlipData.lembur)] ];
-  
-  doc.autoTable({ startY: y, head: [['Keterangan', 'Nominal']], body: dataTbl, theme: 'grid', headStyles: {fillColor: [47, 27, 17]} });
-  y = doc.lastAutoTable.finalY + 15;
-  doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.text("TOTAL DITERIMA: " + formatRp(curSlipData.total), 14, y);
+  doc.autoTable({ startY: y, head: [['Keterangan', 'Nominal']], body: [["Gaji Pokok", formatRp(curSlipData.gaji)], ["Komisi Layanan", formatRp(curSlipData.komisi)], ["Bonus Lain-lain", formatRp(curSlipData.bonus)], ["Lembur", formatRp(curSlipData.lembur)]], theme: 'grid', headStyles: {fillColor: [47, 27, 17]} });
+  y = doc.lastAutoTable.finalY + 15; doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.text("TOTAL DITERIMA: " + formatRp(curSlipData.total), 14, y);
   doc.save('Slip_Gaji_'+curSlipData.nama.replace(/\s+/g,'_')+'_'+curSlipData.bulan+'.pdf');
 }
-
 function cetakLaporanLabaRugi() {
   const doc = new jsPDF(); var y = 20;
   doc.setFontSize(18); doc.setFont("helvetica", "bold"); doc.text(TOKO.nama, 105, y, {align: "center"}); y+=6;
   doc.setFontSize(10); doc.setFont("helvetica", "normal"); doc.text(TOKO.alamat + (TOKO.telp ? ' | Telp: ' + TOKO.telp : ''), 105, y, {align: "center"}); y+=10;
   doc.setFontSize(12); doc.text("LAPORAN LABA RUGI AKTIF", 105, y, {align: "center"}); y+=10;
   doc.setFontSize(10); doc.text("Dicetak pada: " + new Date().toLocaleString('id-ID'), 105, y, {align: "center"}); y+=15;
-  
   var pd=0, bb=0, dataTbl=[];
   db.akuntansi.filter(a=>a.status==='Aktif').forEach(a=>{
     var isInc = a.kredit.includes('Pendapatan'), isExp = a.debit.includes('Beban')||a.debit.includes('Pembelian');
-    if(isInc || isExp || a.debit.includes('Pendapatan')) {
-      dataTbl.push([new Date(a.tgl).toLocaleDateString('id-ID'), formatKetLedger(a.ket).replace(/<[^>]*>?/gm, ''), (isInc||a.debit.includes('Pendapatan')?'Pendapatan':'Beban'), formatRp(a.nominal)]);
-      if(isInc) pd+=a.nominal; if(a.debit.includes('Pendapatan')) pd-=a.nominal; if(isExp) bb+=a.nominal;
-    }
+    if(isInc || isExp || a.debit.includes('Pendapatan')) { dataTbl.push([new Date(a.tgl).toLocaleDateString('id-ID'), formatKetLedger(a.ket).replace(/<[^>]*>?/gm, ''), (isInc||a.debit.includes('Pendapatan')?'Pendapatan':'Beban'), formatRp(a.nominal)]); if(isInc) pd+=a.nominal; if(a.debit.includes('Pendapatan')) pd-=a.nominal; if(isExp) bb+=a.nominal; }
   });
   doc.autoTable({ startY: y, head: [['Tanggal', 'Keterangan', 'Kategori', 'Nominal']], body: dataTbl, theme: 'striped', headStyles: {fillColor: [119, 74, 46]} });
-  y = doc.lastAutoTable.finalY + 15;
-  doc.setFont("helvetica", "bold"); doc.text("Total Pendapatan: " + formatRp(pd), 14, y); y+=8; doc.text("Total Beban: " + formatRp(bb), 14, y); y+=10; doc.setFontSize(14); doc.text("LABA BERSIH: " + formatRp(pd-bb), 14, y);
+  y = doc.lastAutoTable.finalY + 15; doc.setFont("helvetica", "bold");
+  doc.text("Total Pendapatan: " + formatRp(pd), 14, y); y+=8; doc.text("Total Beban: " + formatRp(bb), 14, y); y+=10;
+  doc.setFontSize(14); doc.text("LABA BERSIH: " + formatRp(pd-bb), 14, y);
   doc.save('Laba_Rugi_Aktif_'+Date.now()+'.pdf');
 }
-
 function prosesCetakLaporanLama() {
   var bln = g('llBulan').value; if(!bln) return alert('Pilih bulan');
   const doc = new jsPDF(); var y = 20;
   doc.setFontSize(18); doc.setFont("helvetica", "bold"); doc.text(TOKO.nama, 105, y, {align: "center"}); y+=6;
   doc.setFontSize(10); doc.setFont("helvetica", "normal"); doc.text(TOKO.alamat + (TOKO.telp ? ' | Telp: ' + TOKO.telp : ''), 105, y, {align: "center"}); y+=10;
   doc.setFontSize(12); doc.text("ARSIP LABA RUGI: " + bln, 105, y, {align: "center"}); y+=15;
-  
   var pd=0, bb=0, dataTbl=[];
-  db.akuntansi.forEach(a=>{
-    if(a.tgl.startsWith(bln)) {
-      var isInc = a.kredit.includes('Pendapatan'), isExp = a.debit.includes('Beban')||a.debit.includes('Pembelian');
-      if(isInc || isExp || a.debit.includes('Pendapatan')) {
-        dataTbl.push([new Date(a.tgl).toLocaleDateString('id-ID'), formatKetLedger(a.ket).replace(/<[^>]*>?/gm, ''), (isInc||a.debit.includes('Pendapatan')?'Pendapatan':'Beban'), formatRp(a.nominal)]);
-        if(isInc) pd+=a.nominal; if(a.debit.includes('Pendapatan')) pd-=a.nominal; if(isExp) bb+=a.nominal;
-      }
-    }
-  });
+  db.akuntansi.forEach(a=>{ if(a.tgl.startsWith(bln)) { var isInc = a.kredit.includes('Pendapatan'), isExp = a.debit.includes('Beban')||a.debit.includes('Pembelian'); if(isInc || isExp || a.debit.includes('Pendapatan')) { dataTbl.push([new Date(a.tgl).toLocaleDateString('id-ID'), formatKetLedger(a.ket).replace(/<[^>]*>?/gm, ''), (isInc||a.debit.includes('Pendapatan')?'Pendapatan':'Beban'), formatRp(a.nominal)]); if(isInc) pd+=a.nominal; if(a.debit.includes('Pendapatan')) pd-=a.nominal; if(isExp) bb+=a.nominal; } } });
   if(dataTbl.length===0) return alert('Tidak ada data di bulan ini');
   doc.autoTable({ startY: y, head: [['Tanggal', 'Keterangan', 'Kategori', 'Nominal']], body: dataTbl, theme: 'striped', headStyles: {fillColor: [119, 74, 46]} });
-  y = doc.lastAutoTable.finalY + 15;
-  doc.setFont("helvetica", "bold"); doc.text("Total Pendapatan: " + formatRp(pd), 14, y); y+=8; doc.text("Total Beban: " + formatRp(bb), 14, y); y+=10; doc.setFontSize(14); doc.text("LABA BERSIH: " + formatRp(pd-bb), 14, y);
+  y = doc.lastAutoTable.finalY + 15; doc.setFont("helvetica", "bold");
+  doc.text("Total Pendapatan: " + formatRp(pd), 14, y); y+=8; doc.text("Total Beban: " + formatRp(bb), 14, y); y+=10;
+  doc.setFontSize(14); doc.text("LABA BERSIH: " + formatRp(pd-bb), 14, y);
   doc.save('Laba_Rugi_'+bln+'.pdf'); hideM('modalLaporanLama');
 }
-
 function cetakKatalogPDF() {
   const doc = new jsPDF(); var y = 20;
   doc.setFontSize(22); doc.setFont("helvetica", "bold"); doc.text(TOKO.nama.toUpperCase(), 105, y, {align: "center"}); y+=8;
   doc.setFontSize(14); doc.text("KATALOG PRODUK & LAYANAN", 105, y, {align: "center"}); y+=15;
-  var dataTbl = db.produk.map(p => [p.nama, p.kategori, p.ket||'-', cleanRp(p.harga)]);
-  doc.autoTable({ startY: y, head: [['Nama Item', 'Kategori', 'Keterangan', 'Harga']], body: dataTbl, theme: 'grid', styles: {fontSize: 11}, headStyles: {fillColor: [47, 27, 17]} });
+  doc.autoTable({ startY: y, head: [['Nama Item', 'Kategori', 'Keterangan', 'Harga']], body: db.produk.map(p => [p.nama, p.kategori, p.ket||'-', cleanRp(p.harga)]), theme: 'grid', styles: {fontSize: 11}, headStyles: {fillColor: [47, 27, 17]} });
   doc.save('Katalog_Produk.pdf');
 }
-
 function cetakAnalisisPDF() {
-  var bId = g('anBatch').value;
-  var an = db.analisis.find(a => a.id === bId); if(!an) return;
+  var an = db.analisis.find(a => a.id === g('anBatch').value); if(!an) return;
   const doc = new jsPDF(); var y = 20;
   doc.setFontSize(18); doc.setFont("helvetica", "bold"); doc.text(TOKO.nama, 105, y, {align: "center"}); y+=6;
   doc.setFontSize(12); doc.setFont("helvetica", "normal"); doc.text("LAPORAN ANALISIS PENJUALAN PRODUK", 105, y, {align: "center"}); y+=8;
   doc.setFontSize(10); doc.text("Periode / Batch: " + new Date(an.tgl).toLocaleString('id-ID'), 105, y, {align: "center"}); y+=15;
-  
   var data = []; try { data = JSON.parse(an.data); } catch(e){}
-  var dataTbl = data.map((d, i) => [String(i+1), d.nama, String(d.qty), formatRp(d.omset)]);
-  doc.autoTable({ startY: y, head: [['No', 'Nama Produk', 'Qty Terjual', 'Estimasi Omset']], body: dataTbl, theme: 'striped', headStyles: {fillColor: [185, 28, 28]} });
-  
-  y = doc.lastAutoTable.finalY + 15;
-  doc.setFont("helvetica", "bold"); doc.text("Total Item Terjual: " + an.totalQty, 14, y); y+=8; doc.text("Total Estimasi Omset: " + formatRp(an.omset), 14, y);
+  doc.autoTable({ startY: y, head: [['No', 'Nama Produk', 'Qty Terjual', 'Estimasi Omset']], body: data.map((d, i) => [String(i+1), d.nama, String(d.qty), formatRp(d.omset)]), theme: 'striped', headStyles: {fillColor: [185, 28, 28]} });
+  y = doc.lastAutoTable.finalY + 15; doc.setFont("helvetica", "bold");
+  doc.text("Total Item Terjual: " + an.totalQty, 14, y); y+=8; doc.text("Total Estimasi Omset: " + formatRp(an.omset), 14, y);
   doc.save('Analisis_Produk_'+new Date(an.tgl).getTime()+'.pdf');
 }
 
@@ -1821,30 +1566,19 @@ function editProduk(id) { var p=db.produk.find(x=>x.id===id); if(p){ g('pIdValue
 function batalEditProduk() { g('formProduk').reset(); g('pIdValue').value=''; g('btnSimpanP').innerText='Simpan'; g('btnBatalP').style.display='none'; }
 function hapusProduk(id) { if(confirm('Hapus produk ini?')) { db.produk=db.produk.filter(p=>p.id!==id); addToQueue('Produk','DELETE',id,null); renderAll(); } }
 function renderTabelProduk() { g('tabelProduk').innerHTML = db.produk.map(p => `<tr><td class="text-muted fw-bold" style="font-size:0.7rem">${esc(p.id)}</td><td class="fw-bold">${esc(p.nama)}</td><td><span class="badge bg-light text-dark border">${esc(p.kategori)}</span></td><td><small class="text-muted">${esc(p.ket)}</small></td><td class="fw-bold text-primary">${formatRp(p.harga)}</td><td class="text-center"><button class="btn btn-sm btn-outline-primary me-1" ${oc('editProduk',p.id)}><i class="fa-solid fa-pen"></i></button><button class="btn btn-sm btn-outline-danger" ${oc('hapusProduk',p.id)}><i class="fa-solid fa-trash"></i></button></td></tr>`).join(''); }
-
-function bukaMultiProduk() {
-  g('multiProdukRows').innerHTML = ''; for(let i=0; i<3; i++) addMultiProdukRow(); showM('modalMultiProduk');
-}
+function bukaMultiProduk() { g('multiProdukRows').innerHTML = ''; for(let i=0; i<3; i++) addMultiProdukRow(); showM('modalMultiProduk'); }
 function addMultiProdukRow() {
-  var tr = document.createElement('tr');
-  var optKat = db.kategori.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
+  var tr = document.createElement('tr'), optKat = db.kategori.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
   tr.innerHTML = `<td><input type="text" class="form-control form-control-sm mp-nama" placeholder="Nama Barang"></td><td><select class="form-select form-select-sm mp-kat">${optKat}</select></td><td><input type="number" class="form-control form-control-sm mp-hrg" placeholder="0" min="0"></td><td><input type="text" class="form-control form-control-sm mp-ket" placeholder="-"></td>`;
   g('multiProdukRows').appendChild(tr);
 }
 function simpanMultiProduk() {
-  var rows = g('multiProdukRows').querySelectorAll('tr'); var count = 0;
+  var rows = g('multiProdukRows').querySelectorAll('tr'), count = 0;
   rows.forEach(tr => {
-      var nm = tr.querySelector('.mp-nama').value.trim();
-      var kat = tr.querySelector('.mp-kat').value;
-      var hrg = parseInt(tr.querySelector('.mp-hrg').value) || 0;
-      var ket = tr.querySelector('.mp-ket').value.trim();
-      if(nm && hrg >= 0) {
-          var id = genId('P'); db.produk.push({id:id, nama:nm, kategori:kat, harga:hrg, ket:ket});
-          addToQueue('Produk', 'INSERT', null, [id, nm, kat, hrg, 0, ket]); count++;
-      }
+      var nm = tr.querySelector('.mp-nama').value.trim(), kat = tr.querySelector('.mp-kat').value, hrg = parseInt(tr.querySelector('.mp-hrg').value) || 0, ket = tr.querySelector('.mp-ket').value.trim();
+      if(nm && hrg >= 0) { var id = genId('P'); db.produk.push({id:id, nama:nm, kategori:kat, harga:hrg, ket:ket}); addToQueue('Produk', 'INSERT', null, [id, nm, kat, hrg, 0, ket]); count++; }
   });
-  if(count > 0) { hideM('modalMultiProduk'); renderAll(); toast(count + ' produk disimpan'); } 
-  else { alert('Isi minimal 1 baris nama dan harga valid (boleh 0)'); }
+  if(count > 0) { hideM('modalMultiProduk'); renderAll(); toast(count + ' produk disimpan'); } else { alert('Isi minimal 1 baris nama dan harga valid (boleh 0)'); }
 }
 
 // --- SYNC & SAAS ---
@@ -1868,24 +1602,16 @@ function filterTabel(inp, tab) { var q=g(inp).value.toLowerCase(), r=g(tab).getE
 function toggleFullScreen() { var e=document.documentElement, d=document, r=e.requestFullscreen||e.webkitRequestFullscreen, x=d.exitFullscreen||d.webkitExitFullscreen; if(d.fullscreenElement||d.webkitFullscreenElement) {if(x)x.call(d);} else {if(r)r.call(e).catch(()=>toast('Layar penuh diblokir.'));} }
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => g('fsIcon').className = (document.fullscreenElement||document.webkitFullscreenElement)?'fa-solid fa-compress':'fa-solid fa-expand'));
 
-// --- NAV & PIN PROTECTION ---
 function executeNav(id) {
   curTab=id; 
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active')); 
   document.querySelectorAll('.nav-btn').forEach(b=>{if(b.getAttribute('data-tab')===id)b.classList.add('active');else b.classList.remove('active');}); 
-  g(id).classList.add('active'); 
-  g('main').scrollTop=0; 
-  renderCart();
+  g(id).classList.add('active'); g('main').scrollTop=0; renderCart();
 }
-
 function nav(id) { 
   if (db.locked_menus && db.locked_menus.includes(id) && !isManagerUnlocked) {
-      pendingTabNav = id;
-      g('pinAuthInput').value = '';
-      g('pinAuthError').classList.add('d-none');
-      showM('modalPinAuth');
-      setTimeout(() => g('pinAuthInput').focus(), 500);
-      return; 
+      pendingTabNav = id; g('pinAuthInput').value = ''; g('pinAuthError').classList.add('d-none'); showM('modalPinAuth');
+      setTimeout(() => g('pinAuthInput').focus(), 500); return; 
   }
   executeNav(id);
 }
