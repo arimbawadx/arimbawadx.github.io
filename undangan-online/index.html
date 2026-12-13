@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pawiwahan Bali</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B192C;
+      --navy-light: #162B49;
+      --gold: #D4AF37;
+      --gold-soft: #F3E5AB;
+      --cream: #FAF7F2;
+      --text-dark: #1E293B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--navy); color: var(--text-dark); overflow-x: hidden; }
+    .font-bali { font-family: 'Cinzel Decorative', serif; }
+    .font-serif-elegant { font-family: 'Cormorant Garamond', serif; }
+    .app-wrapper { max-width: 480px; margin: 0 auto; background: var(--cream); min-height: 100vh; position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
+
+    #cover-screen {
+      position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
+      background: linear-gradient(180deg, rgba(11,25,44,0.75) 0%, rgba(11,25,44,0.95) 100%), url('') center/cover no-repeat;
+      background-color: var(--navy); z-index: 999; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center; text-align: center;
+      padding: 45px 24px; color: var(--cream); border: 6px double var(--gold);
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #cover-screen.opened { transform: translateY(-100%); pointer-events: none; }
+
+    .ornament-divider { width: 140px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 14px auto; position: relative; }
+    .ornament-divider::after { content: "❖"; color: var(--gold); position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: inherit; padding: 0 6px; }
+
+    .cover-photo-frame { width: 190px; height: 240px; border-radius: 100px 100px 16px 16px; border: 3px solid var(--gold); padding: 5px; margin: 16px auto; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    .cover-photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 95px 95px 12px 12px; }
+
+    .guest-box { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(6px); border: 1px solid rgba(212, 175, 55, 0.5); padding: 14px 24px; border-radius: 12px; width: 100%; margin-bottom: 16px; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #AA821C 100%); color: #0B192C; font-weight: 700;
+      border: none; padding: 13px 28px; border-radius: 50px; cursor: pointer; font-size: 14px;
+      letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); text-decoration: none; display: inline-block;
+    }
+
+    section { padding: 44px 24px; text-align: center; position: relative; }
+    .bg-navy { background-color: var(--navy); color: var(--cream); }
+    .gold-text { color: var(--gold); }
+    .navy-text { color: var(--navy); }
+
+    .mempelai-card { background: #fff; border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 16px; padding: 24px 18px; margin: 18px 0; box-shadow: 0 8px 20px rgba(11, 25, 44, 0.06); }
+    .mempelai-avatar { width: 130px; height: 160px; object-fit: cover; border-radius: 70px 70px 12px 12px; border: 3px solid var(--gold); margin-bottom: 12px; }
+
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0; }
+    .cd-box { background: var(--navy-light); border: 1px solid var(--gold); border-radius: 10px; padding: 12px 6px; }
+    .cd-num { font-size: 22px; font-weight: 700; color: var(--gold); }
+    .cd-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px; }
+    .gallery-item { border-radius: 10px; overflow: hidden; border: 2px solid var(--gold); aspect-ratio: 3/4; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .form-control { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; }
+    .ucapan-list { max-height: 320px; overflow-y: auto; margin-top: 20px; text-align: left; }
+    .ucapan-item { background: #fff; padding: 14px; border-radius: 10px; border-left: 4px solid var(--gold); margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .badge-hadir { font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--navy); color: var(--gold); margin-left: 6px; }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <div id="cover-screen">
+    <div>
+      <p id="cv-aksara" class="gold-text" style="font-size: 20px;">ᬒᬁ ᬲ᭄ᬯᬲ᭄ᬢ᭄ᬬᬲ᭄ᬢᬸ</p>
+      <p style="font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-top: 4px;">Undangan Pawiwahan</p>
+    </div>
+    <div>
+      <div class="cover-photo-frame">
+        <img id="cv-photo" src="https://via.placeholder.com/300x400?text=Mempelai" alt="Cover">
+      </div>
+      <h1 id="cv-names" class="font-bali gold-text" style="font-size: 28px; margin-top: 10px;">Gede & Ayu</h1>
+      <p id="cv-date" style="font-size: 13px; color: var(--gold-soft); margin-top: 4px;">Minggu, 20 Desember 2026</p>
+    </div>
+    <div style="width: 100%;">
+      <div class="guest-box">
+        <p style="font-size: 11px; color: #CBD5E1;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <h3 id="guest-name-display" style="font-size: 17px; color: #fff; margin-top: 4px;">Bapak/Ibu/Saudara/i</h3>
+      </div>
+      <button class="btn-gold" onclick="openInvitation()">✉ Buka Undangan</button>
+    </div>
+  </div>
+
+  <section class="bg-navy">
+    <p id="main-aksara" class="gold-text" style="font-size: 22px;"></p>
+    <h2 class="font-serif-elegant gold-text" style="font-size: 26px; margin-top: 4px;">Om Swastyastu</h2>
+    <div class="ornament-divider"></div>
+    <p id="main-pembuka" style="font-size: 14px; line-height: 1.7; color: #E2E8F0; margin-top: 16px;"></p>
+  </section>
+
+  <section>
+    <h2 class="font-bali navy-text" style="font-size: 22px;">Sang Mempelai</h2>
+    <div class="ornament-divider"></div>
+    <div class="mempelai-card">
+      <img id="img-pria" class="mempelai-avatar" src="https://via.placeholder.com/200x250?text=Mempelai+Pria" alt="Pria">
+      <h3 id="nama-pria" class="font-serif-elegant navy-text" style="font-size: 24px;"></h3>
+      <p id="ortu-pria" style="font-size: 13px; color: #475569; margin-top: 6px; line-height: 1.5;"></p>
+    </div>
+    <div class="font-bali gold-text" style="font-size: 28px; margin: 6px 0;">&</div>
+    <div class="mempelai-card">
+      <img id="img-wanita" class="mempelai-avatar" src="https://via.placeholder.com/200x250?text=Mempelai+Wanita" alt="Wanita">
+      <h3 id="nama-wanita" class="font-serif-elegant navy-text" style="font-size: 24px;"></h3>
+      <p id="ortu-wanita" style="font-size: 13px; color: #475569; margin-top: 6px; line-height: 1.5;"></p>
+    </div>
+  </section>
+
+  <section class="bg-navy">
+    <h2 class="font-bali gold-text" style="font-size: 22px;">Waktu & Tempat</h2>
+    <div class="ornament-divider"></div>
+    <div class="countdown-grid">
+      <div class="cd-box"><div id="cd-days" class="cd-num">00</div><div class="cd-label">Hari</div></div>
+      <div class="cd-box"><div id="cd-hours" class="cd-num">00</div><div class="cd-label">Jam</div></div>
+      <div class="cd-box"><div id="cd-mins" class="cd-num">00</div><div class="cd-label">Menit</div></div>
+      <div class="cd-box"><div id="cd-secs" class="cd-num">00</div><div class="cd-label">Detik</div></div>
+    </div>
+    <div style="background: rgba(255,255,255,0.05); border: 1px solid var(--gold); border-radius: 14px; padding: 22px;">
+      <h3 id="acara-judul" class="font-serif-elegant gold-text" style="font-size: 24px;">Resepsi Pawiwahan</h3>
+      <p id="acara-hari" style="font-weight: 600; margin-top: 10px;"></p>
+      <p id="acara-waktu" style="font-size: 14px; color: var(--gold-soft); margin-top: 4px;"></p>
+      <hr style="border-color: rgba(212,175,55,0.3); margin: 14px 0;">
+      <p id="acara-lokasi" style="font-weight: 600;"></p>
+      <p id="acara-alamat" style="font-size: 13px; color: #CBD5E1; margin-top: 4px; line-height: 1.5;"></p>
+      <a id="acara-maps" href="#" target="_blank" class="btn-gold" style="margin-top: 18px;">📍 Buka Google Maps</a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="font-bali navy-text" style="font-size: 22px;">Momen Bahagia</h2>
+    <div class="ornament-divider"></div>
+    <div id="gallery-container" class="gallery-grid"></div>
+  </section>
+
+  <section class="bg-navy">
+    <h2 class="font-bali gold-text" style="font-size: 22px;">Doa & Restu</h2>
+    <div class="ornament-divider"></div>
+    <p style="font-size: 13px; color: #CBD5E1; margin-bottom: 18px;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+    <form id="rsvp-form" onsubmit="kirimUcapan(event)">
+      <div class="form-group"><input type="text" id="rsvp-nama" class="form-control" placeholder="Nama Anda" required></div>
+      <div class="form-group">
+        <select id="rsvp-hadir" class="form-control">
+          <option value="Hadir">Astungkara, Saya Akan Hadir</option>
+          <option value="Ragu">Masih Ragu-ragu</option>
+          <option value="Tidak Hadir">Maaf, Berhalangan Hadir</option>
+        </select>
+      </div>
+      <div class="form-group"><textarea id="rsvp-pesan" class="form-control" rows="3" placeholder="Tulis ucapan & doa restu..." required></textarea></div>
+      <button type="submit" id="btn-submit-rsvp" class="btn-gold" style="width: 100%;">Kirim Ucapan</button>
+    </form>
+    <div id="ucapan-container" class="ucapan-list"></div>
+  </section>
+
+  <section style="padding-bottom: 60px;">
+    <p style="font-size: 13px; line-height: 1.6; color: #475569;">Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami sekeluarga mengucapkan terima kasih.</p>
+    <h3 class="font-serif-elegant navy-text" style="font-size: 24px; margin-top: 12px;">Om Shanti, Shanti, Shanti Om</h3>
+    <p class="gold-text" style="font-size: 18px; margin-top: 4px;">ᬒᬁ ᬰᬵᬦ᭄ᬢᬶ ᬰᬵᬦ᭄ᬢᬶ ᬰᬵᬦ᭄ᬢᬶ ᬒᬁ</p>
+  </section>
+</div>
+
+<audio id="bg-music" loop></audio>
+<script src="api.js"></script>
+<script>
+  let targetDate = new Date("2026-12-20T10:00:00").getTime();
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    const params = new URLSearchParams(window.location.search);
+    const to = params.get('to');
+    if (to) document.getElementById('guest-name-display').innerText = to;
+
+    try {
+      const res = await apiGetAll();
+      renderData(res);
+    } catch (err) {
+      console.error(err);
+    }
+  });
+
+  function renderData(res) {
+    const c = res.config || {};
+    document.getElementById('cv-aksara').innerText = c.aksara_bali || '';
+    document.getElementById('main-aksara').innerText = c.aksara_bali || '';
+    document.getElementById('cv-names').innerText = `${c.panggilan_pria || 'Gede'} & ${c.panggilan_wanita || 'Ayu'}`;
+    document.getElementById('cv-date').innerText = c.hari_tanggal || '';
+    document.getElementById('main-pembuka').innerText = c.kata_pembuka || '';
+
+    document.getElementById('nama-pria').innerText = c.nama_pria || '';
+    document.getElementById('ortu-pria').innerText = c.ortu_pria || '';
+    document.getElementById('nama-wanita').innerText = c.nama_wanita || '';
+    document.getElementById('ortu-wanita').innerText = c.ortu_wanita || '';
+
+    document.getElementById('acara-judul').innerText = c.judul_acara || '';
+    document.getElementById('acara-hari').innerText = c.hari_tanggal || '';
+    document.getElementById('acara-waktu').innerText = c.waktu_acara || '';
+    document.getElementById('acara-lokasi').innerText = c.lokasi_nama || '';
+    document.getElementById('acara-alamat').innerText = c.lokasi_alamat || '';
+    document.getElementById('acara-maps').href = c.link_maps || '#';
+
+    if (c.foto_cover) {
+      document.getElementById('cv-photo').src = c.foto_cover;
+      document.getElementById('cover-screen').style.backgroundImage = `linear-gradient(180deg, rgba(11,25,44,0.8) 0%, rgba(11,25,44,0.96) 100%), url('${c.foto_cover}')`;
+    }
+    if (c.foto_pria) document.getElementById('img-pria').src = c.foto_pria;
+    if (c.foto_wanita) document.getElementById('img-wanita').src = c.foto_wanita;
+    if (c.musik_url) document.getElementById('bg-music').src = c.musik_url;
+    if (c.tanggal_iso) targetDate = new Date(c.tanggal_iso).getTime();
+
+    document.getElementById('gallery-container').innerHTML = (res.galeri || []).map(g => `
+      <div class="gallery-item"><img src="${g.url}" alt="${g.caption}" loading="lazy"></div>
+    `).join('');
+
+    renderUcapanList(res.ucapan || []);
+  }
+
+  function renderUcapanList(list) {
+    document.getElementById('ucapan-container').innerHTML = list.map(u => `
+      <div class="ucapan-item">
+        <div style="font-weight: 700; font-size: 14px; color: var(--navy);">${u.nama} <span class="badge-hadir">${u.kehadiran}</span></div>
+        <div style="font-size: 11px; color: #64748B; margin: 2px 0 6px;">${u.waktu}</div>
+        <p style="font-size: 13px; color: #334155;">${u.pesan}</p>
+      </div>
+    `).join('');
+  }
+
+  function openInvitation() {
+    document.getElementById('cover-screen').classList.add('opened');
+    const music = document.getElementById('bg-music');
+    if (music.src) music.play().catch(() => {});
+  }
+
+  async function kirimUcapan(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-submit-rsvp');
+    btn.innerText = 'Mengirim...';
+    btn.disabled = true;
+
+    await apiPost({
+      action: 'submitUcapan',
+      nama: document.getElementById('rsvp-nama').value,
+      kehadiran: document.getElementById('rsvp-hadir').value,
+      pesan: document.getElementById('rsvp-pesan').value
+    });
+
+    document.getElementById('rsvp-form').reset();
+    btn.innerText = 'Kirim Ucapan';
+    btn.disabled = false;
+    const res = await apiGetAll();
+    renderUcapanList(res.ucapan || []);
+  }
+
+  setInterval(() => {
+    const dist = targetDate - Date.now();
+    if (dist > 0) {
+      document.getElementById('cd-days').innerText = Math.floor(dist / (1000 * 60 * 60 * 24));
+      document.getElementById('cd-hours').innerText = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById('cd-mins').innerText = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById('cd-secs').innerText = Math.floor((dist % (1000 * 60)) / 1000);
+    }
+  }, 1000);
+</script>
+</body>
+</html>
