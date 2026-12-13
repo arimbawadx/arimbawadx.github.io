@@ -241,6 +241,7 @@
       const res = await apiGetAll();
       renderData(res);
       const c = (res && res.config) || {};
+      const tanggalTampil = formatTanggalIndo(c.hari_tanggal || c.tanggal_iso || '');
       // Tunggu foto utama (cover & mempelai) selesai dimuat agar tidak kosong saat dibuka
       await Promise.race([
         Promise.all([
@@ -267,8 +268,7 @@
       document.getElementById('cv-judul-kecil').innerText = 'Undangan ' + c.judul_acara;
     }
     document.getElementById('cv-names').innerText = `${c.panggilan_pria || ''} & ${c.panggilan_wanita || ''}`.trim();
-    const tanggalTampil = formatTanggalIndo(c.hari_tanggal || c.tanggal_iso || '');
-    document.getElementById('cv-date').innerText = tanggalTampil;
+    document.getElementById('cv-date').innerText = tanggalTampil || '';
     document.getElementById('main-pembuka').innerText = c.kata_pembuka || '';
 
     document.getElementById('nama-pria').innerText = c.nama_pria || '';
@@ -277,7 +277,7 @@
     document.getElementById('ortu-wanita').innerText = c.ortu_wanita || '';
 
     document.getElementById('acara-judul').innerText = c.judul_acara || '';
-    document.getElementById('acara-hari').innerText = tanggalTampil;
+    document.getElementById('acara-hari').innerText = tanggalTampil || '';
     document.getElementById('acara-waktu').innerText = c.waktu_acara || '';
     document.getElementById('acara-lokasi').innerText = c.lokasi_nama || '';
     document.getElementById('acara-alamat').innerText = c.lokasi_alamat || '';
