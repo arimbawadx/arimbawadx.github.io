@@ -267,7 +267,8 @@
       document.getElementById('cv-judul-kecil').innerText = 'Undangan ' + c.judul_acara;
     }
     document.getElementById('cv-names').innerText = `${c.panggilan_pria || ''} & ${c.panggilan_wanita || ''}`.trim();
-    document.getElementById('cv-date').innerText = c.hari_tanggal || '';
+    const tanggalTampil = formatTanggalIndo(c.hari_tanggal || c.tanggal_iso || '');
+    document.getElementById('cv-date').innerText = tanggalTampil;
     document.getElementById('main-pembuka').innerText = c.kata_pembuka || '';
 
     document.getElementById('nama-pria').innerText = c.nama_pria || '';
@@ -276,7 +277,7 @@
     document.getElementById('ortu-wanita').innerText = c.ortu_wanita || '';
 
     document.getElementById('acara-judul').innerText = c.judul_acara || '';
-    document.getElementById('acara-hari').innerText = c.hari_tanggal || '';
+    document.getElementById('acara-hari').innerText = tanggalTampil;
     document.getElementById('acara-waktu').innerText = c.waktu_acara || '';
     document.getElementById('acara-lokasi').innerText = c.lokasi_nama || '';
     document.getElementById('acara-alamat').innerText = c.lokasi_alamat || '';
@@ -347,6 +348,41 @@
       document.getElementById('cd-secs').innerText = Math.floor((dist % (1000 * 60)) / 1000);
     }
   }, 1000);
+
+  function formatTanggalIndo(rawValue) {
+  if (!rawValue) return '';
+  const str = String(rawValue).trim();
+
+  // Jika sudah sesuai pola "27 November 2026"
+  if (/^\d{1,2}\s+[A-Za-z]+\s+\d{4}$/.test(str)) {
+    return str;
+  }
+
+  // Tangani format YYYY-MM-DD atau YYYY-MM-DDTHH:mm:ss tanpa pergeseran zona waktu
+  const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const bulanIndo = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+
+  if (isoMatch) {
+    const year = parseInt(isoMatch[1], 10);
+    const monthIndex = parseInt(isoMatch[2], 10) - 1;
+    const day = parseInt(isoMatch[3], 10);
+    if (monthIndex >= 0 && monthIndex < 12) {
+      return `${day} ${bulanIndo[monthIndex]} ${year}`;
+    }
+  }
+
+  // Fallback jika berupa string tanggal lain yang bisa di-parse Date
+  const d = new Date(str);
+  if (!Number.isNaN(d.getTime())) {
+    return `${d.getDate()} ${bulanIndo[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  return str;
+}
+
 </script>
 </body>
 </html>
