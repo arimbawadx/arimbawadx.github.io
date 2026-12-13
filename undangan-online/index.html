@@ -217,6 +217,35 @@
 <script>
   let targetDate = null;
 
+  function formatTanggalIndo(val) {
+    if (!val) return '';
+    const str = String(val).trim();
+    const bulanIndo = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const matchIndo = str.match(/(\d{1,2})\s+(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s+(\d{4})/i);
+    if (matchIndo) {
+      const bln = matchIndo[2].charAt(0).toUpperCase() + matchIndo[2].slice(1).toLowerCase();
+      return `${parseInt(matchIndo[1], 10)} ${bln} ${matchIndo[3]}`;
+    }
+
+    const matchIso = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (matchIso) {
+      const idx = parseInt(matchIso[2], 10) - 1;
+      if (idx >= 0 && idx < 12) {
+        return `${parseInt(matchIso[3], 10)} ${bulanIndo[idx]} ${matchIso[1]}`;
+      }
+    }
+
+    const d = new Date(str);
+    if (!Number.isNaN(d.getTime())) {
+      return `${d.getDate()} ${bulanIndo[d.getMonth()]} ${d.getFullYear()}`;
+    }
+    return str;
+  }
+
   function hideLoading() {
     const loader = document.getElementById('loading-overlay');
     if (loader) loader.classList.add('hidden');
@@ -261,13 +290,15 @@
 
   function renderData(res) {
     const c = (res && res.config) || {};
+    const tglTampil = formatTanggalIndo(c.hari_tanggal || c.tanggal_iso || '');
+
     document.getElementById('cv-aksara').innerText = c.aksara_bali || '';
     document.getElementById('main-aksara').innerText = c.aksara_bali || '';
     if (c.judul_acara) {
       document.getElementById('cv-judul-kecil').innerText = 'Undangan ' + c.judul_acara;
     }
     document.getElementById('cv-names').innerText = `${c.panggilan_pria || ''} & ${c.panggilan_wanita || ''}`.trim();
-    document.getElementById('cv-date').innerText = c.hari_tanggal || '';
+    document.getElementById('cv-date').innerText = tglTampil;
     document.getElementById('main-pembuka').innerText = c.kata_pembuka || '';
 
     document.getElementById('nama-pria').innerText = c.nama_pria || '';
@@ -276,7 +307,7 @@
     document.getElementById('ortu-wanita').innerText = c.ortu_wanita || '';
 
     document.getElementById('acara-judul').innerText = c.judul_acara || '';
-    document.getElementById('acara-hari').innerText = c.hari_tanggal || '';
+    document.getElementById('acara-hari').innerText = tglTampil;
     document.getElementById('acara-waktu').innerText = c.waktu_acara || '';
     document.getElementById('acara-lokasi').innerText = c.lokasi_nama || '';
     document.getElementById('acara-alamat').innerText = c.lokasi_alamat || '';
