@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d5fd6" />
+  <title>E-Surat Banjarangkan</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+</head>
+<body>
+  <!-- Login Gate -->
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <h1>E-Surat.</h1>
+      <p class="muted">Desa Adat Banjarangkan</p>
+      <label>Username</label>
+      <input id="loginUser" type="text" required autocomplete="username" />
+      <label>Password</label>
+      <input id="loginPass" type="password" required autocomplete="current-password" />
+      <button type="submit" class="btn-primary full">Masuk</button>
+      <p id="loginMsg" class="err"></p>
+    </form>
+  </section>
+
+  <!-- Main PWA Shell -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">E-Surat.</div>
+      <button id="syncBadge" class="sync-pill" type="button">Sinkron</button>
+    </header>
+
+    <main class="container">
+      <!-- Filter Kategori (Semua / Masuk / Keluar) -->
+      <div class="filter-bar">
+        <select id="kategoriSelect" class="select-pill">
+          <option value="Semua">Semua Kategori</option>
+          <option value="Surat Masuk">Surat Masuk</option>
+          <option value="Surat Keluar">Surat Keluar</option>
+        </select>
+      </div>
+
+      <!-- TAB: BERANDA -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="hero-card">
+          <div class="hero-label">Total Arsip Surat</div>
+          <div id="totalSurat" class="hero-num">0</div>
+          <div class="hero-grid">
+            <div class="mini-stat">
+              <span>Surat Masuk</span>
+              <strong id="countMasuk">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Surat Keluar</span>
+              <strong id="countKeluar">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Riwayat Terbaru</h2>
+        <div id="recentList" class="card-list"></div>
+      </section>
+
+      <!-- TAB: TRANSAKSI / ARSIP -->
+      <section id="tab-arsip" class="tab-panel">
+        <div class="range-card">
+          <div>
+            <label>Dari Bulan</label>
+            <input id="minMonth" type="month" />
+          </div>
+          <div>
+            <label>Sampai Bulan</label>
+            <input id="maxMonth" type="month" />
+          </div>
+          <div class="range-actions">
+            <button id="btnResetRange" type="button" class="btn-ghost">Reset</button>
+            <button id="btnPdf" type="button" class="btn-primary">Cetak PDF</button>
+          </div>
+        </div>
+        <div class="meta-row">
+          <input id="searchInput" type="search" placeholder="Cari nomor / perihal / pihak..." />
+          <select id="sortSelect">
+            <option value="desc">Tanggal: Terbaru</option>
+            <option value="asc">Tanggal: Terlama</option>
+          </select>
+        </div>
+        <div id="arsipList" class="card-list"></div>
+      </section>
+
+      <!-- TAB: PENGATURAN -->
+      <section id="tab-settings" class="tab-panel">
+        <form id="settingsForm" class="panel-card">
+          <h3>Pengaturan PDF & TTD</h3>
+          <label>Status Tanda Tangan</label>
+          <select id="gunakanTtd">
+            <option value="Aktif">Aktif (Tampilkan TTD Gambar)</option>
+            <option value="Nonaktif">Nonaktif (Ruang TTD Basah)</option>
+          </select>
+          <label>Kop Surat (.jpg/.png)</label>
+          <input id="kopFile" type="file" accept="image/jpeg,image/png" />
+          <label>Jabatan Kiri</label>
+          <input id="jabatanBandesa" type="text" />
+          <label>Nama Pejabat Kiri</label>
+          <input id="namaBandesa" type="text" />
+          <label>TTD Kiri (.png)</label>
+          <input id="ttdBandesaFile" type="file" accept="image/png,image/jpeg" />
+          <label>Jabatan Kanan</label>
+          <input id="jabatanPenyarikan" type="text" />
+          <label>Nama Pejabat Kanan</label>
+          <input id="namaPenyarikan" type="text" />
+          <label>TTD Kanan (.png)</label>
+          <input id="ttdPenyarikanFile" type="file" accept="image/png,image/jpeg" />
+          <button type="submit" class="btn-primary full">Simpan Pengaturan</button>
+        </form>
+
+        <form id="authForm" class="panel-card">
+          <h3>Ubah Akun Login</h3>
+          <label>Username Baru</label>
+          <input id="newUser" type="text" required />
+          <label>Password Baru</label>
+          <input id="newPass" type="password" required />
+          <button type="submit" class="btn-ghost full">Update Login</button>
+        </form>
+
+        <button id="btnLogout" type="button" class="btn-danger full">Logout</button>
+      </section>
+    </main>
+
+    <!-- Bottom Nav + FAB -->
+    <nav class="bottom-nav">
+      <button type="button" data-tab="home" class="nav-btn active">Beranda</button>
+      <button type="button" data-tab="arsip" class="nav-btn">Arsip</button>
+      <button type="button" id="fabAdd" class="fab" aria-label="Tambah Surat">+</button>
+      <button type="button" data-tab="settings" class="nav-btn">Pengaturan</button>
+    </nav>
+  </div>
+
+  <!-- Modal Input / Edit Surat -->
+  <dialog id="suratModal" class="modal">
+    <form id="suratForm" method="dialog">
+      <h3 id="modalTitle">Input Surat</h3>
+      <input id="editRowIndex" type="hidden" />
+      <label>Kategori Surat</label>
+      <select id="fKategori" required>
+        <option value="Surat Masuk">Surat Masuk</option>
+        <option value="Surat Keluar">Surat Keluar</option>
+      </select>
+      <label>Nomor Surat</label>
+      <input id="fNomor" type="text" required />
+      <label>Pengirim/Penerima</label>
+      <input id="fPihak" type="text" required />
+      <label>Tanggal Surat</label>
+      <input id="fTanggal" type="date" required />
+      <label>Perihal</label>
+      <input id="fPerihal" type="text" required />
+      <div id="uploadGroup">
+        <label>Upload Surat (PDF/Gambar)</label>
+        <input id="fFile" type="file" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btnCloseModal" class="btn-ghost">Batal</button>
+        <button type="submit" class="btn-primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/pdf-export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
