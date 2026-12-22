@@ -1,9 +1,9 @@
 const API_CONFIG = {
   // Ganti dengan URL Web App Google Apps Script Anda
-  ENDPOINT: 'https://script.google.com/macros/s/REPLACE_WITH_DEPLOYMENT_ID/exec',
-  CACHE_KEY: 'esurat_cache_v1',
-  OUTBOX_KEY: 'esurat_outbox_v1',
-  TOKEN_KEY: 'esurat_token_v1'
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbyftntGX1GTuZWMihpX8vBp1M3ExG7i8-4DUkXrRQnB3O7HgBGjlf0ecpUYkifqfBIT3w/exec',
+  CACHE_KEY: 'esurat_cache_v2',
+  OUTBOX_KEY: 'esurat_outbox_v2',
+  TOKEN_KEY: 'esurat_token_v2'
 };
 
 async function callApi(action, payload = {}) {
