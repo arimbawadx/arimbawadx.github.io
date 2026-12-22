@@ -1,4 +1,7 @@
-const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const BULAN_ID = [
+  'Januari','Februari','Maret','April','Mei','Juni',
+  'Juli','Agustus','September','Oktober','November','Desember'
+];
 
 function formatBulanLabel(yyyyMm) {
   if (!yyyyMm || !yyyyMm.includes('-')) return '';
@@ -12,24 +15,78 @@ function tanggalCetakLabel() {
   return `Desa Adat Banjarangkan, ${dd} ${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`;
 }
 
-function exportSuratPdf({ rows, kategori, minMonth, maxMonth, settings }) {
-  if (!window.pdfMake) return alert('Library pdfMake belum termuat.');
+function buildFilterTitle({ kategori, year, minMonth, maxMonth, keyword }) {
+  const parts = ['Laporan Arsip Surat'];
+  if (kategori && kategori !== 'Semua') parts.push(`- ${kategori}`);
+  if (year && year !== 'ALL') parts.push(`Tahun ${year}`);
 
-  const jenis = kategori === 'Surat Masuk' ? 'Surat Masuk' : 'Surat Keluar';
-  let judul = `Laporan ${jenis}`;
-  if (minMonth && maxMonth) judul += ` Periode ${formatBulanLabel(minMonth)} sampai ${formatBulanLabel(maxMonth)}`;
-  else if (minMonth) judul += ` Mulai ${formatBulanLabel(minMonth)}`;
-  else if (maxMonth) judul += ` Sampai ${formatBulanLabel(maxMonth)}`;
+  if (minMonth && maxMonth) {
+    parts.push(`Periode ${formatBulanLabel(minMonth)} s/d ${formatBulanLabel(maxMonth)}`);
+  } else if (minMonth) {
+    parts.push(`Mulai ${formatBulanLabel(minMonth)}`);
+  } else if (maxMonth) {
+    parts.push(`Sampai ${formatBulanLabel(maxMonth)}`);
+  }
 
+  if (keyword) parts.push(`(Filter: "${keyword}")`);
+  return parts.join(' ');
+}
+
+function buildSuratTable(title, rows, headerColor) {
   const body = [
     [
       { text: 'Tanggal', style: 'th' },
       { text: 'Nomor Surat', style: 'th' },
-      { text: 'Pengirim/Penerima', style: 'th' },
+      { text: 'Pengirim / Penerima', style: 'th' },
       { text: 'Perihal', style: 'th' }
     ],
-    ...rows.map(r => [r.tanggal, r.nomor, r.pihak, r.perihal])
+    ...(rows.length
+      ? rows.map(r => [r.tanggal || '-', r.nomor || '-', r.pihak || '-', r.perihal || '-'])
+      : [[{ text: 'Tidak ada data surat pada filter ini.', colSpan: 4, alignment: 'center', italics: true, color: '#64748b' }, {}, {}, {}]])
   ];
+
+  return [
+    {
+      text: `${title} (${rows.length})`,
+      bold: true,
+      fontSize: 10.5,
+      color: headerColor,
+      margin: [0, 10, 0, 6]
+    },
+    {
+      table: { headerRows: 1, widths: ['15%', '25%', '25%', '35%'], body },
+      layout: {
+        hLineWidth: (i, node) => (i === 0 || i === 1 || i === node.table.body.length ? 0.8 : 0.4),
+        vLineWidth: () => 0,
+        hLineColor: (i) => (i <= 1 ? headerColor : '#cbd5e1'),
+        paddingTop: () => 5,
+        paddingBottom: () => 5
+      }
+    }
+  ];
+}
+
+function exportSuratPdf({ rows, kategori, year, minMonth, maxMonth, keyword, settings }) {
+  if (!window.pdfMake) return alert('Library pdfMake belum termuat.');
+
+  const judulUtama = buildFilterTitle({ kategori, year, minMonth, maxMonth, keyword });
+  const content = [];
+
+  if (settings.kopBase64) {
+    content.push({ image: settings.kopBase64, width: 515, alignment: 'center', margin: [0, 0, 0, 10] });
+  }
+  content.push({ text: judulUtama, alignment: 'center', bold: true, fontSize: 12, margin: [0, 0, 0, 10] });
+
+  if (kategori === 'Surat Masuk') {
+    content.push(...buildSuratTable('Daftar Surat Masuk', rows, '#1d5fd6'));
+  } else if (kategori === 'Surat Keluar') {
+    content.push(...buildSuratTable('Daftar Surat Keluar', rows, '#0f766e'));
+  } else {
+    const masukRows = rows.filter(r => r.kategori === 'Surat Masuk');
+    const keluarRows = rows.filter(r => r.kategori === 'Surat Keluar');
+    content.push(...buildSuratTable('Daftar Surat Masuk', masukRows, '#1d5fd6'));
+    content.push(...buildSuratTable('Daftar Surat Keluar', keluarRows, '#0f766e'));
+  }
 
   const ttdAktif = (settings.gunakanTtd || 'Aktif') === 'Aktif';
   const leftCol = [
@@ -48,25 +105,17 @@ function exportSuratPdf({ rows, kategori, minMonth, maxMonth, settings }) {
     { text: `(${settings.namaPenyarikan || ''})`, alignment: 'center' }
   ];
 
-  const content = [];
-  if (settings.kopBase64) {
-    content.push({ image: settings.kopBase64, width: 515, alignment: 'center', margin: [0, 0, 0, 10] });
-  }
-  content.push({ text: judul, alignment: 'center', bold: true, fontSize: 12, margin: [0, 0, 0, 12] });
-  content.push({
-    table: { headerRows: 1, widths: ['15%', '25%', '25%', '35%'], body },
-    layout: 'lightHorizontalLines'
-  });
-  content.push({ text: tanggalCetakLabel(), alignment: 'center', margin: [0, 26, 0, 12] });
+  content.push({ text: tanggalCetakLabel(), alignment: 'center', margin: [0, 24, 0, 10] });
   content.push({ columns: [leftCol, rightCol], unbreakable: true });
 
+  const fileName = `${judulUtama.replace(/[^a-zA-Z0-9_-]+/g, '_')}.pdf`;
   pdfMake.createPdf({
     pageSize: 'A4',
     pageMargins: [32, 28, 32, 32],
     content,
     styles: {
-      th: { bold: true, fillColor: '#1d5fd6', color: '#ffffff', fontSize: 9 }
+      th: { bold: true, fillColor: '#0f172a', color: '#ffffff', fontSize: 9 }
     },
     defaultStyle: { fontSize: 9 }
-  }).download(`${judul.replace(/\s+/g, '_')}.pdf`);
+  }).download(fileName);
 }
