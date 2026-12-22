@@ -1,6 +1,6 @@
 let state = { sheets: [], surat: [], settings: {} };
 let monthlyChartInstance = null;
-const ROMAN_MONTHS = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const ROMAN_MONTHS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
 const toBase64 = (file) => new Promise((resolve, reject) => {
   const r = new FileReader();
@@ -11,28 +11,41 @@ const toBase64 = (file) => new Promise((resolve, reject) => {
 
 const parseDateKey = (ddMmYyyy) => {
   const p = (ddMmYyyy || '').split('/');
-  return p.length === 3 ? `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}` : '';
+  if (p.length !== 3) return '';
+  const [d, m, y] = p;
+  if (!/^\d{4}$/.test(y)) return '';
+  return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 };
 
 const getRowYear = (r) => {
   const key = parseDateKey(r.tanggal);
   if (key) return key.slice(0, 4);
   if (/^\d{4}$/.test(r.sheetName || '')) return r.sheetName;
-  return String(new Date().getFullYear());
+  return '';
+};
+
+const getAvailableYears = () => {
+  const years = new Set();
+  state.surat.forEach((r) => {
+    const y = getRowYear(r);
+    if (/^\d{4}$/.test(y)) years.add(y);
+  });
+  return [...years].sort((a, b) => b.localeCompare(a));
 };
 
 const getActiveYear = () => {
   const sel = document.getElementById('sheetSelect').value;
   if (/^\d{4}$/.test(sel)) return sel;
-  return String(new Date().getFullYear());
+  const years = getAvailableYears();
+  return years[0] || String(new Date().getFullYear());
 };
 
 function computeSuratKeluarNumbers(year) {
-  const rows = state.surat.filter(r => r.kategori === 'Surat Keluar' && getRowYear(r) === year);
+  const rows = state.surat.filter((r) => r.kategori === 'Surat Keluar' && getRowYear(r) === year);
   let maxSeq = 0;
   let lastNomor = '-';
 
-  rows.forEach(r => {
+  rows.forEach((r) => {
     const m = String(r.nomor || '').match(/^\s*(\d{1,4})\/DAB\//i);
     if (m) {
       const seq = Number(m[1]);
@@ -56,23 +69,24 @@ function setSyncBadge(text) {
   document.getElementById('syncBadge').textContent = q ? `${text} (${q})` : text;
 }
 
-function populateSheetSelect() {
+function populateYearSelect() {
   const sel = document.getElementById('sheetSelect');
   const prev = sel.value || 'ALL';
-  const opts = ['<option value="ALL">Semua Tahun</option>'];
-  (state.sheets || []).forEach(name => {
-    opts.push(`<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`);
-  });
+  const years = getAvailableYears();
+  const opts = [
+    '<option value="ALL">Semua Tahun</option>',
+    ...years.map((y) => `<option value="${y}">${y}</option>`)
+  ];
   sel.innerHTML = opts.join('');
-  sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'ALL';
+  sel.value = [...sel.options].some((o) => o.value === prev) ? prev : 'ALL';
 }
 
 function getScopedRows() {
-  const sheet = document.getElementById('sheetSelect').value;
+  const year = document.getElementById('sheetSelect').value;
   const kat = document.getElementById('kategoriSelect').value;
   return state.surat
-    .filter(r => sheet === 'ALL' || r.sheetName === sheet)
-    .filter(r => kat === 'Semua' || r.kategori === kat);
+    .filter((r) => year === 'ALL' || getRowYear(r) === year)
+    .filter((r) => kat === 'Semua' || r.kategori === kat);
 }
 
 function getFilteredRows() {
@@ -82,23 +96,23 @@ function getFilteredRows() {
   const sort = document.getElementById('sortSelect').value;
 
   return getScopedRows()
-    .filter(r => {
+    .filter((r) => {
       const ym = parseDateKey(r.tanggal).slice(0, 7);
       if (minM && ym && ym < minM) return false;
       if (maxM && ym && ym > maxM) return false;
       return true;
     })
-    .filter(r => !kw || `${r.nomor} ${r.pihak} ${r.perihal}`.toLowerCase().includes(kw))
-    .sort((a, b) => sort === 'asc'
+    .filter((r) => !kw || `${r.nomor} ${r.pihak} ${r.perihal}`.toLowerCase().includes(kw))
+    .sort((a, b) => (sort === 'asc'
       ? parseDateKey(a.tanggal).localeCompare(parseDateKey(b.tanggal))
-      : parseDateKey(b.tanggal).localeCompare(parseDateKey(a.tanggal)));
+      : parseDateKey(b.tanggal).localeCompare(parseDateKey(a.tanggal))));
 }
 
 function renderAnalytics(activeYear, scopedRows) {
-  // Chart tren bulanan Jan-Des
   const masukBulan = Array(12).fill(0);
   const keluarBulan = Array(12).fill(0);
-  state.surat.forEach(r => {
+
+  state.surat.forEach((r) => {
     if (getRowYear(r) !== activeYear) return;
     const key = parseDateKey(r.tanggal);
     const m = key ? Number(key.slice(5, 7)) - 1 : -1;
@@ -115,7 +129,7 @@ function renderAnalytics(activeYear, scopedRows) {
     monthlyChartInstance = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
         datasets: [
           { label: 'Masuk', data: masukBulan, backgroundColor: '#2563eb', borderRadius: 6 },
           { label: 'Keluar', data: keluarBulan, backgroundColor: '#0f172a', borderRadius: 6 }
@@ -130,15 +144,13 @@ function renderAnalytics(activeYear, scopedRows) {
     });
   }
 
-  // Kelengkapan berkas
-  const withFile = scopedRows.filter(r => r.link && r.link !== '-').length;
+  const withFile = scopedRows.filter((r) => r.link && r.link !== '-').length;
   const rate = scopedRows.length ? Math.round((withFile / scopedRows.length) * 100) : 0;
   document.getElementById('attachRate').textContent = `${rate}%`;
   document.getElementById('attachDetail').textContent = `${withFile} dari ${scopedRows.length} surat memiliki lampiran`;
 
-  // Top 5 Pengirim / Penerima
   const freq = {};
-  scopedRows.forEach(r => {
+  scopedRows.forEach((r) => {
     const k = (r.pihak || '').trim();
     if (k) freq[k] = (freq[k] || 0) + 1;
   });
@@ -156,11 +168,10 @@ function render() {
   document.getElementById('lastNomorKeluar').textContent = nums.lastNomor;
   document.getElementById('nextNomorKeluar').textContent = nums.nextNomor;
 
-  // KPI Tahun ini vs Keseluruhan
-  document.getElementById('countMasukYear').textContent = state.surat.filter(r => r.kategori === 'Surat Masuk' && getRowYear(r) === activeYear).length;
-  document.getElementById('countKeluarYear').textContent = state.surat.filter(r => r.kategori === 'Surat Keluar' && getRowYear(r) === activeYear).length;
-  document.getElementById('countMasukAll').textContent = state.surat.filter(r => r.kategori === 'Surat Masuk').length;
-  document.getElementById('countKeluarAll').textContent = state.surat.filter(r => r.kategori === 'Surat Keluar').length;
+  document.getElementById('countMasukYear').textContent = state.surat.filter((r) => r.kategori === 'Surat Masuk' && getRowYear(r) === activeYear).length;
+  document.getElementById('countKeluarYear').textContent = state.surat.filter((r) => r.kategori === 'Surat Keluar' && getRowYear(r) === activeYear).length;
+  document.getElementById('countMasukAll').textContent = state.surat.filter((r) => r.kategori === 'Surat Masuk').length;
+  document.getElementById('countKeluarAll').textContent = state.surat.filter((r) => r.kategori === 'Surat Keluar').length;
 
   const scoped = getScopedRows();
   renderAnalytics(activeYear, scoped);
@@ -190,7 +201,19 @@ function cardHtml(r) {
 }
 
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  return String(s).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
+
+function applyStateToUi() {
+  populateYearSelect();
+  fillSettingsForm();
+  render();
 }
 
 async function syncData() {
@@ -200,9 +223,7 @@ async function syncData() {
     state.sheets = cached.sheets || [];
     state.surat = cached.surat || [];
     state.settings = cached.settings || {};
-    populateSheetSelect();
-    fillSettingsForm();
-    render();
+    applyStateToUi();
   }
   await flushOutbox();
   const res = await callApi('getBootstrap');
@@ -211,9 +232,7 @@ async function syncData() {
     state.surat = res.surat || [];
     state.settings = res.settings || {};
     setLocalCache(state);
-    populateSheetSelect();
-    fillSettingsForm();
-    render();
+    applyStateToUi();
     setSyncBadge('Tersinkron');
   } else {
     setSyncBadge('Offline/Cache');
@@ -230,7 +249,7 @@ function fillSettingsForm() {
 }
 
 window.openEdit = (sheetName, rowIndex) => {
-  const r = state.surat.find(x => x.sheetName === sheetName && x.rowIndex === rowIndex);
+  const r = state.surat.find((x) => x.sheetName === sheetName && x.rowIndex === rowIndex);
   if (!r) return;
   document.getElementById('modalTitle').textContent = 'Edit Surat';
   document.getElementById('editRowIndex').value = r.rowIndex;
@@ -246,7 +265,7 @@ window.openEdit = (sheetName, rowIndex) => {
 
 window.removeSurat = async (sheetName, rowIndex) => {
   if (!confirm('Hapus data surat ini?')) return;
-  state.surat = state.surat.filter(x => !(x.sheetName === sheetName && x.rowIndex === rowIndex));
+  state.surat = state.surat.filter((x) => !(x.sheetName === sheetName && x.rowIndex === rowIndex));
   setLocalCache(state);
   render();
   if (navigator.onLine) await callApi('deleteSurat', { sheetName, rowIndex });
@@ -256,7 +275,8 @@ window.removeSurat = async (sheetName, rowIndex) => {
 document.addEventListener('DOMContentLoaded', () => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
 
-  if (sessionStorage.getItem(API_CONFIG.TOKEN_KEY)) {
+  const activeSession = getAuthSession();
+  if (activeSession) {
     document.getElementById('loginView').classList.add('hidden');
     document.getElementById('appShell').classList.remove('hidden');
     syncData();
@@ -264,12 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const username = document.getElementById('loginUser').value.trim();
     const res = await callApi('login', {
-      username: document.getElementById('loginUser').value.trim(),
+      username,
       password: document.getElementById('loginPass').value
     });
     if (res.ok) {
-      sessionStorage.setItem(API_CONFIG.TOKEN_KEY, res.token);
+      saveAuthSession(res.token, username);
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       syncData();
@@ -278,10 +299,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  document.querySelectorAll('.nav-btn').forEach(btn => {
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
     });
@@ -318,9 +339,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const sheetName = document.getElementById('editSheetName').value;
     const rawIso = document.getElementById('fTanggal').value;
     const [y, m, d] = rawIso.split('-');
+    const selectedYear = document.getElementById('sheetSelect').value;
+    const targetSheet = sheetName || (state.sheets.includes(y) ? y : (selectedYear !== 'ALL' && state.sheets.includes(selectedYear) ? selectedYear : (state.sheets[0] || '')));
+
     const payload = {
       rowIndex,
-      sheetName: sheetName || (document.getElementById('sheetSelect').value !== 'ALL' ? document.getElementById('sheetSelect').value : y),
+      sheetName: targetSheet,
       kategori: document.getElementById('fKategori').value,
       nomor: document.getElementById('fNomor').value.trim(),
       pihak: document.getElementById('fPihak').value.trim(),
@@ -357,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  ['sheetSelect','kategoriSelect','minMonth','maxMonth','searchInput','sortSelect'].forEach(id => {
+  ['sheetSelect', 'kategoriSelect', 'minMonth', 'maxMonth', 'searchInput', 'sortSelect'].forEach((id) => {
     document.getElementById(id).addEventListener('input', render);
     document.getElementById(id).addEventListener('change', render);
   });
@@ -372,8 +396,10 @@ document.addEventListener('DOMContentLoaded', () => {
     exportSuratPdf({
       rows: getFilteredRows(),
       kategori: document.getElementById('kategoriSelect').value,
+      year: document.getElementById('sheetSelect').value,
       minMonth: document.getElementById('minMonth').value,
       maxMonth: document.getElementById('maxMonth').value,
+      keyword: document.getElementById('searchInput').value.trim(),
       settings: state.settings
     });
   });
@@ -408,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('btnLogout').addEventListener('click', () => {
-    sessionStorage.removeItem(API_CONFIG.TOKEN_KEY);
+    clearAuthSession();
     location.reload();
   });
 
