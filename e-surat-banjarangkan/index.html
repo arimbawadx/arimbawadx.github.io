@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/app.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
   <!-- Login Gate -->
@@ -33,9 +34,12 @@
     </header>
 
     <main class="container">
-      <!-- Filter Kategori (Semua / Masuk / Keluar) -->
-      <div class="filter-bar">
-        <select id="kategoriSelect" class="select-pill">
+      <!-- Pemilih Sheet / Tahun (seperti Pribadi pada KeepKas) -->
+      <div class="filter-bar two-col">
+        <select id="sheetSelect" class="select-pill" aria-label="Pilih Tahun / Sheet">
+          <option value="ALL">Semua Tahun</option>
+        </select>
+        <select id="kategoriSelect" class="select-pill" aria-label="Pilih Kategori">
           <option value="Semua">Semua Kategori</option>
           <option value="Surat Masuk">Surat Masuk</option>
           <option value="Surat Keluar">Surat Keluar</option>
@@ -45,17 +49,52 @@
       <!-- TAB: BERANDA -->
       <section id="tab-home" class="tab-panel active">
         <div class="hero-card">
-          <div class="hero-label">Total Arsip Surat</div>
-          <div id="totalSurat" class="hero-num">0</div>
+          <div class="hero-label">Nomor Surat Keluar Terakhir (<span id="activeYearLabel">2026</span>)</div>
+          <div id="lastNomorKeluar" class="hero-num hero-nomor">-</div>
+          <div class="suggest-row">
+            <div>
+              <div class="hero-label">Saran Nomor Berikutnya</div>
+              <div id="nextNomorKeluar" class="suggest-val">001/DAB/XII/2026</div>
+            </div>
+            <button type="button" id="btnUseNextNomor" class="btn-light">Pakai Nomor</button>
+          </div>
           <div class="hero-grid">
             <div class="mini-stat">
-              <span>Surat Masuk</span>
-              <strong id="countMasuk">0</strong>
+              <span>Masuk Tahun Ini</span>
+              <strong id="countMasukYear">0</strong>
             </div>
             <div class="mini-stat">
-              <span>Surat Keluar</span>
-              <strong id="countKeluar">0</strong>
+              <span>Keluar Tahun Ini</span>
+              <strong id="countKeluarYear">0</strong>
             </div>
+            <div class="mini-stat">
+              <span>Total Masuk (Semua)</span>
+              <strong id="countMasukAll">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Total Keluar (Semua)</span>
+              <strong id="countKeluarAll">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Analisis Lengkap -->
+        <div class="panel-card">
+          <h3>Tren Bulanan (<span id="chartYearLabel">2026</span>)</h3>
+          <div class="chart-box">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="panel-card">
+            <h3>Kelengkapan Berkas</h3>
+            <div id="attachRate" class="big-metric">0%</div>
+            <div id="attachDetail" class="item-sub">0 dari 0 surat memiliki lampiran</div>
+          </div>
+          <div class="panel-card">
+            <h3>Top Pengirim/Penerima</h3>
+            <ul id="topPihakList" class="rank-list"></ul>
           </div>
         </div>
 
@@ -63,7 +102,7 @@
         <div id="recentList" class="card-list"></div>
       </section>
 
-      <!-- TAB: TRANSAKSI / ARSIP -->
+      <!-- TAB: ARSIP -->
       <section id="tab-arsip" class="tab-panel">
         <div class="range-card">
           <div>
@@ -91,6 +130,14 @@
 
       <!-- TAB: PENGATURAN -->
       <section id="tab-settings" class="tab-panel">
+        <div class="panel-card">
+          <h3>Tambah Sheet Tahun Baru</h3>
+          <div class="range-actions">
+            <input id="newYearInput" type="number" placeholder="Contoh: 2027" min="2020" max="2100" />
+            <button id="btnAddYear" type="button" class="btn-primary">Buat</button>
+          </div>
+        </div>
+
         <form id="settingsForm" class="panel-card">
           <h3>Pengaturan PDF & TTD</h3>
           <label>Status Tanda Tangan</label>
@@ -142,6 +189,7 @@
     <form id="suratForm" method="dialog">
       <h3 id="modalTitle">Input Surat</h3>
       <input id="editRowIndex" type="hidden" />
+      <input id="editSheetName" type="hidden" />
       <label>Kategori Surat</label>
       <select id="fKategori" required>
         <option value="Surat Masuk">Surat Masuk</option>
